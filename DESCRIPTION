@@ -1,0 +1,46 @@
+Package: CAMERA
+Type: Package
+Title: CAMERA: Cell annotation using metabolic and regulator genes in single cell RNA sequencing data
+Version: 1.1.0
+Authors@R: c(
+    person("Jin", "Ning", role = c("aut", "cre"), email = "ningjin@stu.xjtu.edu.cn"),
+    person("Shiquan", "Sun", role = "ctb")
+  )
+Description: Provides a simplified raw-count CAMERA workflow for unique marker detection, cell-type prediction, and graph-based subclustering. The old CAMERA object class and multimodal dispatch have been removed; the main camera() function accepts raw counts directly.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Depends:
+    R (>= 4.0.0)
+Imports:
+    Rcpp,
+    RcppEigen,
+    RcppProgress,
+    Matrix,
+    methods,
+    stats,
+    utils,
+    igraph,
+    dplyr,
+    logistf,
+    parallel,
+    presto,
+    Seurat,
+    RcppAnnoy,
+    future,
+    future.apply,
+    ggplot2,
+    ComplexHeatmap,
+    circlize,
+    RColorBrewer,
+    grid,
+    doParallel,
+    foreach,
+    stringr
+LinkingTo:
+    Rcpp,
+    RcppEigen,
+    RcppProgress
+SystemRequirements: C++17
