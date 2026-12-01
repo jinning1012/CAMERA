@@ -1,10 +1,21 @@
-# CAMERA 3.0.1
-
-CAMERA provides three main functions: `run_camera()` for CAMERA-D, CAMERA-A,
-CAMERA-T and CAMERA-S reference annotation; `camera_marker()` for marker analysis;
-and `camera_cluster()` for clustering. The original `camera()` remains compatible.
+# CAMERA
 
 ![CAMERA overview](man/figures/Figure1_overview.png)
+
+CAMERA (Cell Annotation using Metabolic genes and Regulators) is a framework for
+resolving cell identity across diverse biological contexts. It combines metabolic genes and
+transcription factors in a META-TF representation to project query cells into
+reference-defined spaces. Its four modes support cross-dataset (CAMERA-D),
+cross-anatomy (CAMERA-A), cross-tissue (CAMERA-T), and cross-species (CAMERA-S)
+annotation.
+
+## Core functions
+
+The CAMERA R package provides three main functions:
+
+- `run_camera()`: Reference-guided annotation through the four CAMERA modes.
+- `camera_marker()`: Marker-gene detection and optional annotation using supplied marker lists.
+- `camera_cluster()`: Graph-based iterative clustering of single-cell expression data.
 
 ## Install
 
@@ -46,8 +57,6 @@ See `system.file("USAGE.md", package="CAMERA")` for all four modes.
 ## Reference resources and updates
 
 The package includes 109 computational reference/mapping files (about 99 MB).
-Historical snapshots, previous rebuild backups, upstream construction-only
-objects and historical audit catalogs are not runtime dependencies.
 All previously available methods, species, tissues and fitted/unseen brain or
 heart CAMERA-A modes are retained. Updating models requires compatible schemas,
 gene order, label order, dimensions and matched projections/mappings.
