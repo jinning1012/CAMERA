@@ -23,7 +23,7 @@ pairwise_de(
 
 \item{sample.id}{Character vectors of sample information for each cell.}
 
-\item{up.thr}{Numberic value in \link{0,1} as the proportion of the remaining clusters in which a gene is upregulated in the interested group compared with it. Highter, the more strict. Default 0.9.}
+\item{up.thr}{Numberic value in \code{[0,1]} as the proportion of the remaining clusters in which a gene is upregulated in the interested group compared with it. Highter, the more strict. Default 0.9.}
 
 \item{num.core}{Number of cores in multi-threaded running. Default is 1.}
 

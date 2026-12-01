@@ -1,3 +1,8 @@
+#' @useDynLib CAMERA, .registration = TRUE
+#' @importFrom Rcpp evalCpp
+NULL
+
+
 # CAMERA clustering core functions.
 # C++ routines are registered through Rcpp when the package is installed.
 
@@ -400,6 +405,10 @@ CombineClustering <- function(cluster.id,
 #' 
 #' @return A data.frame containing cell IDs, sample IDs (if provided), UMAP coordinates, 
 #' iterative labels (Round1, Round2...), and the final optimized cluster labels.
+#' 
+#' @import Seurat
+#' @import SeuratObject
+#' 
 #' @export
 #' 
 #' 
@@ -435,7 +444,7 @@ camera_cluster <- function(counts,
   
   data_pc <- obj@reductions$pca@cell.embeddings
   umap_coords <- obj@reductions$umap@cell.embeddings
-  norm_data <- Seurat::LayerData(obj, layer = "data")
+  norm_data <- SeuratObject::LayerData(obj, layer = "data")
   
   # 3. Iterative clustering
   message(">>> Step 3: Running MultipleClustering...")

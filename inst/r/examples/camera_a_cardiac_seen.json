@@ -1,0 +1,16 @@
+{
+  "job_id": "camera_a_cardiac_seen",
+  "method": "CAMERA-A",
+  "species": "human",
+  "tissue": "heart",
+  "reference_id": "development.cardiac_camera_a.human.heart.20261027.v1",
+  "input": {
+    "format": "10x_mtx",
+    "path": "tests/fixtures/camera_a_cardiac_seen"
+  },
+  "parameters": {
+    "anatomical_region": "mitral_valve",
+    "mapping_mode": "auto"
+  },
+  "output_dir": "jobs/camera_a_cardiac_seen"
+}

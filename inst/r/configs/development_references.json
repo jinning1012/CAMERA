@@ -1,0 +1,932 @@
+{
+  "schema_version": "development-1",
+  "production_defaults": false,
+  "references": [
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__lung",
+      "reference_version": "unversioned_historical_sha256_0f7790e7e419",
+      "species": "human",
+      "tissue": "lung",
+      "reference_file": "references/store/std_h_lung.rds",
+      "legacy_file_md5": "e24a9f5d34595453bdee7323db56921a",
+      "construction_script": "provenance-only:/data/public/CellLabeler/ultrafast/01_build_reference.R",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_quality": "historical_partial",
+      "source_datasets": [
+        {
+          "species": "human",
+          "data_id": "TS_lung",
+          "tissue": "lung",
+          "count_path": "provenance-only:/data/public/CellLabeler/OrganData/preprocess_ver2/single_object/lung_tabulasapiens_seurat.RDS",
+          "meta_path": "provenance-only:/data/public/CellLabeler/CAMERA_data/pan_tissue_metadata/TS_lung_metadata.csv",
+          "reference_source": "atlas",
+          "input_scale": "raw_counts"
+        },
+        {
+          "species": "human",
+          "data_id": "GTEx_lung",
+          "tissue": "lung",
+          "count_path": "/data/public/GTEx/snRNA_seq/lung_expr.mtx",
+          "meta_path": "provenance-only:/data/public/CellLabeler/CAMERA_data/pan_tissue_metadata/GTEx_lung_metadata_cell.csv",
+          "reference_source": "atlas",
+          "input_scale": "raw_counts"
+        },
+        {
+          "species": "human",
+          "data_id": "HLCA_lung",
+          "tissue": "lung",
+          "count_path": "/data02/ningjin/data/atlas_data/HLCA_human_lung_cell_atlas/process_counts_lung.RDS",
+          "meta_path": "provenance-only:/data/public/CellLabeler/CAMERA_data/pan_tissue_metadata/HLCA_lung_metadata_cell.csv",
+          "reference_source": "atlas",
+          "input_scale": "raw_counts"
+        },
+        {
+          "species": "human",
+          "data_id": "HumanLungMolecularCellAtlas",
+          "tissue": "lung",
+          "count_path": "provenance-only:/data/public/CellLabeler/OrganData/preprocess/lung_counts.RDS",
+          "meta_path": "provenance-only:/data/public/CellLabeler/CAMERA_data/pan_tissue_metadata/yzhang/singlestudy_lung_metadata_cell.csv",
+          "reference_source": "atlas",
+          "input_scale": "raw_counts"
+        }
+      ],
+      "provenance_limitations": "Historical build-time expression/annotation/marker content hashes are absent. This explicitly selected candidate is not released, approved or activated for production.",
+      "audit_catalog_sha256": "4488fca16244a0d0066e17c363550f34daa43fa2c90f4e2e4b8387c5adc29830"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__adipose_tissue",
+      "reference_version": "unversioned_historical_sha256_e1732028c394",
+      "species": "human",
+      "tissue": "adipose tissue",
+      "reference_file": "references/store/std_h_adipose_tissue.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__adipose_tissue/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__amygdala",
+      "reference_version": "unversioned_historical_sha256_54788ed778cf",
+      "species": "human",
+      "tissue": "amygdala",
+      "reference_file": "references/store/std_h_amygdala.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__amygdala/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__aorta",
+      "reference_version": "unversioned_historical_sha256_25bfcea670ab",
+      "species": "human",
+      "tissue": "aorta",
+      "reference_file": "references/store/std_h_aorta.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__aorta/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__basal_forebrain",
+      "reference_version": "unversioned_historical_sha256_6e7e43ae62f3",
+      "species": "human",
+      "tissue": "basal forebrain",
+      "reference_file": "references/store/std_h_basal_forebrain.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__basal_forebrain/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__bladder_organ",
+      "reference_version": "unversioned_historical_sha256_7000301cc335",
+      "species": "human",
+      "tissue": "bladder organ",
+      "reference_file": "references/store/std_h_bladder_organ.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__bladder_organ/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__blood",
+      "reference_version": "unversioned_historical_sha256_6c2617b9f0f6",
+      "species": "human",
+      "tissue": "blood",
+      "reference_file": "references/store/std_h_blood.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__blood/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__bone_marrow",
+      "reference_version": "unversioned_historical_sha256_4166589d9a82",
+      "species": "human",
+      "tissue": "bone marrow",
+      "reference_file": "references/store/std_h_bone_marrow.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__bone_marrow/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__breast",
+      "reference_version": "unversioned_historical_sha256_b8296d817034",
+      "species": "human",
+      "tissue": "breast",
+      "reference_file": "references/store/std_h_breast.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__breast/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__cartilage_tissue",
+      "reference_version": "unversioned_historical_sha256_f51870f3fc0b",
+      "species": "human",
+      "tissue": "cartilage tissue",
+      "reference_file": "references/store/std_h_cartilage_tissue.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__cartilage_tissue/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__cerebellum",
+      "reference_version": "unversioned_historical_sha256_3d1ccf440515",
+      "species": "human",
+      "tissue": "cerebellum",
+      "reference_file": "references/store/std_h_cerebellum.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__cerebellum/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__colon",
+      "reference_version": "unversioned_historical_sha256_1db4d947eb99",
+      "species": "human",
+      "tissue": "colon",
+      "reference_file": "references/store/std_h_colon.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__colon/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__esophagus_mucosa",
+      "reference_version": "unversioned_historical_sha256_a5baaf1503ef",
+      "species": "human",
+      "tissue": "esophagus mucosa",
+      "reference_file": "references/store/std_h_esophagus_mucosa.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__esophagus_mucosa/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__esophagus_muscularis_mucosa",
+      "reference_version": "unversioned_historical_sha256_8020c674f0bc",
+      "species": "human",
+      "tissue": "esophagus muscularis mucosa",
+      "reference_file": "references/store/std_h_esophagus_muscularis_mucosa.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__esophagus_muscularis_mucosa/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__eye",
+      "reference_version": "unversioned_historical_sha256_cb9e8fcf0c8d",
+      "species": "human",
+      "tissue": "eye",
+      "reference_file": "references/store/std_h_eye.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__eye/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__frontal_cortex",
+      "reference_version": "unversioned_historical_sha256_f46eccf48994",
+      "species": "human",
+      "tissue": "frontal cortex",
+      "reference_file": "references/store/std_h_frontal_cortex.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__frontal_cortex/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__heart",
+      "reference_version": "unversioned_historical_sha256_73c8352b801d",
+      "species": "human",
+      "tissue": "heart",
+      "reference_file": "references/store/std_h_heart.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__heart/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__hippocampus",
+      "reference_version": "unversioned_historical_sha256_3e23c13ecc26",
+      "species": "human",
+      "tissue": "hippocampus",
+      "reference_file": "references/store/std_h_hippocampus.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__hippocampus/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__hypothalamus",
+      "reference_version": "unversioned_historical_sha256_fea82d5603e4",
+      "species": "human",
+      "tissue": "hypothalamus",
+      "reference_file": "references/store/std_h_hypothalamus.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__hypothalamus/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__kidney",
+      "reference_version": "unversioned_historical_sha256_bf87f0d1f250",
+      "species": "human",
+      "tissue": "kidney",
+      "reference_file": "references/store/std_h_kidney.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__kidney/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__large_intestine",
+      "reference_version": "unversioned_historical_sha256_3ede4a89ad2a",
+      "species": "human",
+      "tissue": "large intestine",
+      "reference_file": "references/store/std_h_large_intestine.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__large_intestine/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__limbic_cortex",
+      "reference_version": "unversioned_historical_sha256_63e54d0e8119",
+      "species": "human",
+      "tissue": "limbic cortex",
+      "reference_file": "references/store/std_h_limbic_cortex.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__limbic_cortex/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__liver",
+      "reference_version": "unversioned_historical_sha256_63875aa097e0",
+      "species": "human",
+      "tissue": "liver",
+      "reference_file": "references/store/std_h_liver.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__liver/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__lymph_node",
+      "reference_version": "unversioned_historical_sha256_b06e19b08332",
+      "species": "human",
+      "tissue": "lymph node",
+      "reference_file": "references/store/std_h_lymph_node.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__lymph_node/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__medulla_oblongata",
+      "reference_version": "unversioned_historical_sha256_9100482279ec",
+      "species": "human",
+      "tissue": "medulla oblongata",
+      "reference_file": "references/store/std_h_medulla_oblongata.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__medulla_oblongata/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__midbrain",
+      "reference_version": "unversioned_historical_sha256_15452ae1d0ac",
+      "species": "human",
+      "tissue": "midbrain",
+      "reference_file": "references/store/std_h_midbrain.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__midbrain/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__muscle_tissue",
+      "reference_version": "unversioned_historical_sha256_229356f4d829",
+      "species": "human",
+      "tissue": "muscle tissue",
+      "reference_file": "references/store/std_h_muscle_tissue.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__muscle_tissue/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__nose",
+      "reference_version": "unversioned_historical_sha256_485b3eb8a58a",
+      "species": "human",
+      "tissue": "nose",
+      "reference_file": "references/store/std_h_nose.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__nose/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__occipital_cortex",
+      "reference_version": "unversioned_historical_sha256_f490a43c7d43",
+      "species": "human",
+      "tissue": "occipital cortex",
+      "reference_file": "references/store/std_h_occipital_cortex.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__occipital_cortex/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__olfactory_cortex",
+      "reference_version": "unversioned_historical_sha256_18f1a9b4a622",
+      "species": "human",
+      "tissue": "olfactory cortex",
+      "reference_file": "references/store/std_h_olfactory_cortex.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__olfactory_cortex/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__pancreas",
+      "reference_version": "unversioned_historical_sha256_4dcecd008bc9",
+      "species": "human",
+      "tissue": "pancreas",
+      "reference_file": "references/store/std_h_pancreas.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__pancreas/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__parietal_cortex",
+      "reference_version": "unversioned_historical_sha256_a1228da14f96",
+      "species": "human",
+      "tissue": "parietal cortex",
+      "reference_file": "references/store/std_h_parietal_cortex.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__parietal_cortex/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__pons",
+      "reference_version": "unversioned_historical_sha256_ccef278e18d9",
+      "species": "human",
+      "tissue": "pons",
+      "reference_file": "references/store/std_h_pons.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__pons/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__prostate_gland",
+      "reference_version": "unversioned_historical_sha256_e433507db581",
+      "species": "human",
+      "tissue": "prostate gland",
+      "reference_file": "references/store/std_h_prostate_gland.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__prostate_gland/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__respiratory_airway",
+      "reference_version": "unversioned_historical_sha256_3de9d841d9ef",
+      "species": "human",
+      "tissue": "respiratory airway",
+      "reference_file": "references/store/std_h_respiratory_airway.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__respiratory_airway/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__skin_of_body",
+      "reference_version": "unversioned_historical_sha256_1c990f15c393",
+      "species": "human",
+      "tissue": "skin of body",
+      "reference_file": "references/store/std_h_skin_of_body.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__skin_of_body/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__spleen",
+      "reference_version": "unversioned_historical_sha256_3084e10886da",
+      "species": "human",
+      "tissue": "spleen",
+      "reference_file": "references/store/std_h_spleen.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__spleen/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__stomach",
+      "reference_version": "unversioned_historical_sha256_598599e9088d",
+      "species": "human",
+      "tissue": "stomach",
+      "reference_file": "references/store/std_h_stomach.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__stomach/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__temporal_cortex",
+      "reference_version": "unversioned_historical_sha256_c761babcb181",
+      "species": "human",
+      "tissue": "temporal cortex",
+      "reference_file": "references/store/std_h_temporal_cortex.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__temporal_cortex/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__thalamus",
+      "reference_version": "unversioned_historical_sha256_679a9856d3d0",
+      "species": "human",
+      "tissue": "thalamus",
+      "reference_file": "references/store/std_h_thalamus.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__thalamus/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__thymus",
+      "reference_version": "unversioned_historical_sha256_bcd159688317",
+      "species": "human",
+      "tissue": "thymus",
+      "reference_file": "references/store/std_h_thymus.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__thymus/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__tonsil",
+      "reference_version": "unversioned_historical_sha256_9aed953ee979",
+      "species": "human",
+      "tissue": "tonsil",
+      "reference_file": "references/store/std_h_tonsil.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__tonsil/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__trachea",
+      "reference_version": "unversioned_historical_sha256_7957f08e2b05",
+      "species": "human",
+      "tissue": "trachea",
+      "reference_file": "references/store/std_h_trachea.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__trachea/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__uterus",
+      "reference_version": "unversioned_historical_sha256_3ec14d05e209",
+      "species": "human",
+      "tissue": "uterus",
+      "reference_file": "references/store/std_h_uterus.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__uterus/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.human__vasculature",
+      "reference_version": "unversioned_historical_sha256_ce8918f1ec0e",
+      "species": "human",
+      "tissue": "vasculature",
+      "reference_file": "references/store/std_h_vasculature.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/human__vasculature/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__adipose_tissue",
+      "reference_version": "unversioned_historical_sha256_d204de2f6894",
+      "species": "mouse",
+      "tissue": "adipose tissue",
+      "reference_file": "references/store/std_m_adipose_tissue.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__adipose_tissue/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__aorta",
+      "reference_version": "unversioned_historical_sha256_bd8b9e07299f",
+      "species": "mouse",
+      "tissue": "aorta",
+      "reference_file": "references/store/std_m_aorta.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__aorta/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__basal_forebrain",
+      "reference_version": "unversioned_historical_sha256_d0c6ff927fb3",
+      "species": "mouse",
+      "tissue": "basal forebrain",
+      "reference_file": "references/store/std_m_basal_forebrain.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__basal_forebrain/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__bladder_organ",
+      "reference_version": "unversioned_historical_sha256_6253e9142c14",
+      "species": "mouse",
+      "tissue": "bladder organ",
+      "reference_file": "references/store/std_m_bladder_organ.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__bladder_organ/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__blood",
+      "reference_version": "unversioned_historical_sha256_886da3016aad",
+      "species": "mouse",
+      "tissue": "blood",
+      "reference_file": "references/store/std_m_blood.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__blood/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__bone_marrow",
+      "reference_version": "unversioned_historical_sha256_d4a98f311219",
+      "species": "mouse",
+      "tissue": "bone marrow",
+      "reference_file": "references/store/std_m_bone_marrow.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__bone_marrow/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__brain",
+      "reference_version": "unversioned_historical_sha256_e013d8b5b8b5",
+      "species": "mouse",
+      "tissue": "brain",
+      "reference_file": "references/store/std_m_brain.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__brain/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__breast",
+      "reference_version": "unversioned_historical_sha256_88464bdaa6ed",
+      "species": "mouse",
+      "tissue": "breast",
+      "reference_file": "references/store/std_m_breast.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__breast/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__cerebellum",
+      "reference_version": "unversioned_historical_sha256_360f1b69af92",
+      "species": "mouse",
+      "tissue": "cerebellum",
+      "reference_file": "references/store/std_m_cerebellum.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__cerebellum/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__diaphragm",
+      "reference_version": "unversioned_historical_sha256_74e926056f4a",
+      "species": "mouse",
+      "tissue": "diaphragm",
+      "reference_file": "references/store/std_m_diaphragm.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__diaphragm/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__eye",
+      "reference_version": "unversioned_historical_sha256_e72fc87166b3",
+      "species": "mouse",
+      "tissue": "eye",
+      "reference_file": "references/store/std_m_eye.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__eye/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__frontal_cortex",
+      "reference_version": "unversioned_historical_sha256_f004d7e2bb70",
+      "species": "mouse",
+      "tissue": "frontal cortex",
+      "reference_file": "references/store/std_m_frontal_cortex.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__frontal_cortex/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__heart",
+      "reference_version": "unversioned_historical_sha256_42acb5e081da",
+      "species": "mouse",
+      "tissue": "heart",
+      "reference_file": "references/store/std_m_heart.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__heart/reference.rds"
+    },
+    {
+      "reference_id": "candidate.ultrafast_atlas.mouse__hippocampus",
+      "reference_version": "unversioned_historical_sha256_0c5031693c93",
+      "species": "mouse",
+      "tissue": "hippocampus",
+      "reference_file": "references/store/std_m_hippocampus.rds",
+      "release_status": "development_only",
+      "data_scope": "full_declared_inputs",
+      "resource_role": "independent_reference",
+      "supported_methods": [
+        "CAMERA"
+      ],
+      "provenance_limitations": "Historical full-data native reference; original build-time source checksums may be incomplete.",
+      "original_file": "/data/public/CellLabeler/ultrafast/reference/mouse__hippocampus/reference.rds"
+    }
+  ]
+}

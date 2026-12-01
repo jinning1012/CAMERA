@@ -1,0 +1,16 @@
+{
+  "job_id": "camera_a_brain_human_seen",
+  "method": "CAMERA-A",
+  "species": "human",
+  "tissue": "brain",
+  "reference_id": "development.brain_camera_a.full16.human",
+  "input": {
+    "format": "10x_mtx",
+    "path": "tests/fixtures/camera_a_brain_human_seen"
+  },
+  "parameters": {
+    "anatomical_region": "frontal_cortex",
+    "mapping_mode": "auto"
+  },
+  "output_dir": "jobs/camera_a_brain_human_seen"
+}

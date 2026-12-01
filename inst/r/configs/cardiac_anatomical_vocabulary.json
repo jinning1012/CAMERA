@@ -1,0 +1,258 @@
+{
+  "version": "cardiac_step6_v1",
+  "alias_policy": "Exact keys only; no aliases approved.",
+  "regions": [
+    {
+      "key": "aorta",
+      "display_label": "aorta",
+      "derived": false,
+      "source_regions": [
+        "aorta"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "pulmonary_artery",
+      "display_label": "pulmonary artery",
+      "derived": false,
+      "source_regions": [
+        "pulmonary artery"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "left_coronary_artery",
+      "display_label": "left coronary artery",
+      "derived": false,
+      "source_regions": [
+        "left coronary artery"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "left_anterior_descending_artery",
+      "display_label": "left anterior descending artery",
+      "derived": false,
+      "source_regions": [
+        "left anterior descending artery"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "circumflex_branch_of_left_coronary_artery",
+      "display_label": "circumflex branch of left coronary artery",
+      "derived": false,
+      "source_regions": [
+        "circumflex branch of left coronary artery"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "right_coronary_artery",
+      "display_label": "right coronary artery",
+      "derived": false,
+      "source_regions": [
+        "right coronary artery"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "left_cardiac_atrium",
+      "display_label": "left cardiac atrium",
+      "derived": false,
+      "source_regions": [
+        "left cardiac atrium"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "left_atrium_auricular_region",
+      "display_label": "left atrium auricular region",
+      "derived": false,
+      "source_regions": [
+        "left atrium auricular region"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "right_cardiac_atrium",
+      "display_label": "right cardiac atrium",
+      "derived": false,
+      "source_regions": [
+        "right cardiac atrium"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "left_ventricle",
+      "display_label": "left ventricle",
+      "derived": false,
+      "source_regions": [
+        "left ventricle"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "apical_region_of_left_ventricle",
+      "display_label": "apical region of left ventricle",
+      "derived": false,
+      "source_regions": [
+        "apical region of left ventricle"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "right_ventricle",
+      "display_label": "right ventricle",
+      "derived": false,
+      "source_regions": [
+        "right ventricle"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "apical_region_of_right_ventricle",
+      "display_label": "apical region of right ventricle",
+      "derived": false,
+      "source_regions": [
+        "apical region of right ventricle"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "interventricular_septum",
+      "display_label": "interventricular septum",
+      "derived": false,
+      "source_regions": [
+        "interventricular septum"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "aortic_valve",
+      "display_label": "aortic valve",
+      "derived": false,
+      "source_regions": [
+        "aortic valve"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "pulmonary_valve",
+      "display_label": "pulmonary valve",
+      "derived": false,
+      "source_regions": [
+        "pulmonary valve"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "mitral_valve",
+      "display_label": "mitral valve",
+      "derived": false,
+      "source_regions": [
+        "mitral valve"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "tricuspid_valve",
+      "display_label": "tricuspid valve",
+      "derived": false,
+      "source_regions": [
+        "tricuspid valve"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "epicardial_fat",
+      "display_label": "epicardial fat",
+      "derived": false,
+      "source_regions": [
+        "epicardial fat"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "apex_of_heart",
+      "display_label": "apex of heart",
+      "derived": true,
+      "source_regions": [
+        "apical region of left ventricle",
+        "apical region of right ventricle"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "cardiac_atrium",
+      "display_label": "cardiac atrium",
+      "derived": true,
+      "source_regions": [
+        "left cardiac atrium",
+        "left atrium auricular region",
+        "right cardiac atrium"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "cardiac_ventricle",
+      "display_label": "cardiac ventricle",
+      "derived": true,
+      "source_regions": [
+        "left ventricle",
+        "apical region of left ventricle",
+        "right ventricle",
+        "apical region of right ventricle"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "coronary_artery",
+      "display_label": "coronary artery",
+      "derived": true,
+      "source_regions": [
+        "left coronary artery",
+        "left anterior descending artery",
+        "circumflex branch of left coronary artery",
+        "right coronary artery"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    },
+    {
+      "key": "valve",
+      "display_label": "valve",
+      "derived": true,
+      "source_regions": [
+        "aortic valve",
+        "pulmonary valve",
+        "mitral valve",
+        "tricuspid valve"
+      ],
+      "ontology_id": null,
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,1072 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:camera:method-configuration:development:step11.6",
+  "title": "CAMERA trusted backend CLI job configuration",
+  "description": "Structural preflight only. The website backend generates trusted paths/configuration; R validates registry compatibility, conflicts, files and resources. Native R objects use run_camera(), not JSON.",
+  "type": "object",
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+    },
+    "method": {
+      "enum": [
+        "CAMERA",
+        "CAMERA-A",
+        "CAMERA-T",
+        "CAMERA-S"
+      ]
+    },
+    "species": {
+      "enum": [
+        "human",
+        "mouse"
+      ]
+    },
+    "tissue": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "enum": [
+            "10x_mtx",
+            "rds"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Absolute user path, or package-relative path; runtime rejects escaping internal relative paths."
+        },
+        "trusted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "format",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "output_dir": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Absolute user path, or package-relative path; runtime rejects escaping internal relative paths."
+    },
+    "parameters": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "anatomical_region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_species": {
+      "enum": [
+        "human",
+        "mouse"
+      ]
+    },
+    "mapping_direction": {
+      "enum": [
+        "human_to_mouse",
+        "mouse_to_human"
+      ]
+    }
+  },
+  "required": [
+    "job_id",
+    "method",
+    "species",
+    "tissue",
+    "input",
+    "output_dir"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "CAMERA_parameters": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "svd_tol": {
+                  "type": "number",
+                  "default": 1e-08,
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "min_feature_fraction": {
+                  "type": "number",
+                  "default": 0.5,
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "max_hclust_cells": {
+                  "type": "integer",
+                  "default": 20000,
+                  "minimum": 1
+                },
+                "min_node_cells": {
+                  "type": "integer",
+                  "default": 20,
+                  "minimum": 1
+                },
+                "min_reference_purity": {
+                  "type": "number",
+                  "default": 0.95,
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "max_compactness": {
+                  "type": "number",
+                  "default": 0.5,
+                  "exclusiveMinimum": 0
+                },
+                "compactness_quantile": {
+                  "type": "number",
+                  "default": 0.9,
+                  "exclusiveMinimum": 0,
+                  "maximum": 1
+                },
+                "return_projected": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "verbose": {
+                  "type": "boolean",
+                  "default": true
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "max_genes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 60000,
+                  "default": 60000
+                },
+                "max_cells": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5000,
+                  "default": 5000
+                },
+                "max_nnz": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2000000,
+                  "default": 2000000
+                },
+                "max_input_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 67108864,
+                  "default": 67108864
+                },
+                "max_expanded_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 67108864,
+                  "default": 67108864
+                },
+                "max_estimated_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1073741824,
+                  "default": 1073741824
+                },
+                "max_reference_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 33554432,
+                  "default": 33554432
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "input": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "gene_id_type": {
+                  "const": "symbol",
+                  "default": "symbol"
+                },
+                "orientation": {
+                  "const": "genes_by_cells",
+                  "default": "genes_by_cells"
+                },
+                "integer_tolerance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1e-08,
+                  "default": 1e-08
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "execution_mode": {
+          "const": "development",
+          "default": "development"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "CAMERA_A_parameters": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "max_hclust_cells": {
+                  "type": "integer",
+                  "default": 20000,
+                  "minimum": 1
+                },
+                "min_node_cells": {
+                  "type": "integer",
+                  "default": 20,
+                  "minimum": 1
+                },
+                "min_reference_purity": {
+                  "type": "number",
+                  "default": 0.95,
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "max_compactness": {
+                  "type": "number",
+                  "default": 0.5,
+                  "exclusiveMinimum": 0
+                },
+                "compactness_quantile": {
+                  "type": "number",
+                  "default": 0.9,
+                  "exclusiveMinimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "max_genes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 60000,
+                  "default": 60000
+                },
+                "max_cells": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5000,
+                  "default": 5000
+                },
+                "max_nnz": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2000000,
+                  "default": 2000000
+                },
+                "max_input_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 67108864,
+                  "default": 67108864
+                },
+                "max_expanded_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 67108864,
+                  "default": 67108864
+                },
+                "max_estimated_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1073741824,
+                  "default": 1073741824
+                },
+                "max_reference_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 33554432,
+                  "default": 33554432
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "input": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "gene_id_type": {
+                  "const": "symbol",
+                  "default": "symbol"
+                },
+                "orientation": {
+                  "const": "genes_by_cells",
+                  "default": "genes_by_cells"
+                },
+                "integer_tolerance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1e-08,
+                  "default": 1e-08
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "execution_mode": {
+          "const": "development",
+          "default": "development"
+        },
+        "anatomical_region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapping_mode": {
+          "enum": [
+            "auto",
+            "fitted",
+            "unseen_identity"
+          ],
+          "default": "auto"
+        },
+        "unseen_region": {
+          "type": "boolean",
+          "default": false,
+          "description": "Explicit declaration of unseen anatomy in the selected heart/brain context for auto mode; not proof of biological validity."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "CAMERA_S_parameters": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "max_hclust_cells": {
+                  "type": "integer",
+                  "default": 20000,
+                  "minimum": 1
+                },
+                "min_node_cells": {
+                  "type": "integer",
+                  "default": 20,
+                  "minimum": 1
+                },
+                "min_reference_purity": {
+                  "type": "number",
+                  "default": 0.95,
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "max_compactness": {
+                  "type": "number",
+                  "default": 0.5,
+                  "exclusiveMinimum": 0
+                },
+                "compactness_quantile": {
+                  "type": "number",
+                  "default": 0.9,
+                  "exclusiveMinimum": 0,
+                  "maximum": 1
+                },
+                "return_projected": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "verbose": {
+                  "type": "boolean",
+                  "default": true
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "max_genes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 60000,
+                  "default": 60000
+                },
+                "max_cells": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5000,
+                  "default": 5000
+                },
+                "max_nnz": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2000000,
+                  "default": 2000000
+                },
+                "max_input_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 67108864,
+                  "default": 67108864
+                },
+                "max_expanded_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 67108864,
+                  "default": 67108864
+                },
+                "max_estimated_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1073741824,
+                  "default": 1073741824
+                },
+                "max_reference_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 33554432,
+                  "default": 33554432
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "input": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "gene_id_type": {
+                  "const": "symbol",
+                  "default": "symbol"
+                },
+                "orientation": {
+                  "const": "genes_by_cells",
+                  "default": "genes_by_cells"
+                },
+                "integer_tolerance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1e-08,
+                  "default": 1e-08
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "execution_mode": {
+          "const": "development",
+          "default": "development"
+        },
+        "reference_species": {
+          "enum": [
+            "human",
+            "mouse"
+          ]
+        },
+        "mapping_direction": {
+          "enum": [
+            "human_to_mouse",
+            "mouse_to_human"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "CAMERA_T_parameters": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "max_genes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 60000,
+                  "default": 60000
+                },
+                "max_cells": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5000,
+                  "default": 5000
+                },
+                "max_nnz": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2000000,
+                  "default": 2000000
+                },
+                "max_input_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 67108864,
+                  "default": 67108864
+                },
+                "max_expanded_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 67108864,
+                  "default": 67108864
+                },
+                "max_estimated_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1073741824,
+                  "default": 1073741824
+                },
+                "max_reference_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 33554432,
+                  "default": 33554432
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "input": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "gene_id_type": {
+                  "const": "symbol",
+                  "default": "symbol"
+                },
+                "orientation": {
+                  "const": "genes_by_cells",
+                  "default": "genes_by_cells"
+                },
+                "integer_tolerance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1e-08,
+                  "default": 1e-08
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        },
+        "execution_mode": {
+          "const": "development",
+          "default": "development"
+        },
+        "endothelial_only": {
+          "const": true
+        }
+      },
+      "required": [
+        "endothelial_only"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "CAMERA"
+          }
+        },
+        "required": [
+          "method"
+        ]
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CAMERA_parameters"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "maxItems": 0
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "anatomical_region"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "reference_species"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "mapping_direction"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "CAMERA-A"
+          }
+        },
+        "required": [
+          "method"
+        ]
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CAMERA_A_parameters"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "maxItems": 0
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "anatomical_region"
+                ]
+              },
+              {
+                "required": [
+                  "parameters"
+                ],
+                "properties": {
+                  "parameters": {
+                    "type": "object",
+                    "required": [
+                      "anatomical_region"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "required": [
+                "reference_species"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "mapping_direction"
+              ]
+            }
+          },
+          {
+            "anyOf": [
+              {
+                "properties": {
+                  "species": {
+                    "const": "human"
+                  },
+                  "tissue": {
+                    "const": "heart"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "species": {
+                    "enum": [
+                      "human",
+                      "mouse"
+                    ]
+                  },
+                  "tissue": {
+                    "const": "brain"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "required": [
+          "reference_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "CAMERA-S"
+          }
+        },
+        "required": [
+          "method"
+        ]
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CAMERA_S_parameters"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "maxItems": 0
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "reference_species"
+                ]
+              },
+              {
+                "required": [
+                  "parameters"
+                ],
+                "properties": {
+                  "parameters": {
+                    "type": "object",
+                    "required": [
+                      "reference_species"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "mapping_direction"
+                ]
+              },
+              {
+                "required": [
+                  "parameters"
+                ],
+                "properties": {
+                  "parameters": {
+                    "type": "object",
+                    "required": [
+                      "mapping_direction"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "required": [
+                "anatomical_region"
+              ]
+            }
+          }
+        ],
+        "required": [
+          "reference_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "CAMERA-T"
+          }
+        },
+        "required": [
+          "method"
+        ]
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "$ref": "#/$defs/CAMERA_T_parameters"
+          },
+          "species": {
+            "const": "human"
+          }
+        },
+        "required": [
+          "parameters",
+          "reference_id"
+        ],
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "anatomical_region"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "reference_species"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "mapping_direction"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "input": {
+            "properties": {
+              "format": {
+                "const": "rds"
+              }
+            },
+            "required": [
+              "format"
+            ]
+          }
+        },
+        "required": [
+          "input"
+        ]
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "required": [
+              "trusted"
+            ],
+            "properties": {
+              "trusted": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "x-camera-contract-version": "step11.6",
+  "x-camera-options-source": "get_supported_options() / CAMERA_SUPPORTED_OPTIONS.json",
+  "x-camera-runtime-limits": {
+    "max_genes": 60000,
+    "max_cells": 5000,
+    "max_nnz": 2000000,
+    "max_input_bytes": 67108864,
+    "max_expanded_bytes": 67108864,
+    "max_estimated_bytes": 1073741824,
+    "max_reference_bytes": 33554432
+  },
+  "x-camera-standard-selection": {
+    "keys": [
+      "species",
+      "tissue"
+    ],
+    "reference_id": "optional, must match if supplied",
+    "anatomical_region": "not accepted for standard CAMERA",
+    "catalog": "registry/STANDARD_REFERENCE_SELECTION.json"
+  }
+}

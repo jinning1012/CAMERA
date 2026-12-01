@@ -1,220 +1,69 @@
-# CAMERA
+# CAMERA 3.0.1
 
-CAMERA is an R package for single-cell RNA-seq cell annotation and clustering. It provides a raw-count workflow for  graph-based subclustering, detecting uniquely expressed marker genes, scoring known marker sets, and predicting cell types.
+CAMERA provides three main functions: `run_camera()` for CAMERA, CAMERA-A,
+CAMERA-T and CAMERA-S reference annotation; `camera_marker()` for marker analysis;
+and `camera_cluster()` for clustering. The original `camera()` remains compatible.
 
-## Main Features
+## Install
 
-- Build nearest-neighbor/SNN graphs and run iterative clustering through the C++ backend.
-- Detect unique marker genes for each input cluster.
-- Combine pairwise differential-expression evidence with Cauchy p-value combination.
-- Score candidate marker genes by differential-expression evidence and expression percentage.
-- Predict cell types from user-provided marker lists.
-- Add or update marker-based prediction on an existing CAMERA result.
-
-## Requirements
-
-The package declares these main R dependencies:
-
-- `R >= 4.0.0`
-- `Rcpp`, `RcppEigen`, `RcppProgress`
-- `Matrix`, `methods`, `stats`, `utils`
-- `igraph`, `dplyr`, `logistf`, `parallel`, `presto`
-- `Seurat`, `SeuratObject`, `RcppAnnoy`, `future`, `future.apply`
-- `ggplot2`, `ComplexHeatmap`, `circlize`, `RColorBrewer`, `grid`
-- `doParallel`, `foreach`, `stringr`
-
-The C++ clustering backend requires a working C++17 compiler.
-
-## Installation
-
-From a local source checkout:
+R >= 4.0 and a C++17 compiler are required. On a new machine first install the
+non-CRAN dependencies (internet access required):
 
 ```r
-install.packages(c(
-  "Matrix", "dplyr", "igraph", "logistf", "presto",
-  "Seurat", "SeuratObject", "RcppAnnoy", "future", "future.apply",
-  "ggplot2", "ComplexHeatmap", "circlize", "RColorBrewer",
-  "doParallel", "foreach", "stringr"
-))
-
-devtools::install_github("jinning1012/CAMERA")
+install.packages(c("remotes", "BiocManager"))
+BiocManager::install("ComplexHeatmap")
+remotes::install_github("immunogenomics/presto")
+# Install the current GitHub version:
+remotes::install_github("jinning1012/CAMERA", dependencies = NA)
+# Or install a downloaded source folder:
+# remotes::install_local("/path/to/CAMERA", dependencies = NA)
 ```
 
-Then load:
+The package name CAMERA also exists in Bioconductor. Install this source explicitly
+and use a separate R library if the unrelated package is already needed.
+Linux is the validated platform; new Windows/macOS installations remain untested.
+
+## Use
 
 ```r
 library(CAMERA)
+get_supported_options()
+res <- run_camera(counts, "CAMERA-A", "human", "brain",
+  file.path(tempdir(), "frontal_example"),
+  parameters = list(anatomical_region = "frontal_cortex", mapping_mode = "auto"),
+  reference_id = "development.brain_camera_a.full16.human")
+stopifnot(res$ok)
+markers <- camera_marker(counts, cluster.id = cluster_labels, num.core = 1)
+clusters <- camera_cluster(counts)
 ```
 
-## Input Format
+Provide your own raw gene-symbol counts and cluster labels. Output folders must
+be new and outside the installed package; their parent must exist.
+See `system.file("USAGE.md", package="CAMERA")` for all four modes.
 
-Most CAMERA marker functions expect:
+## Reference resources and updates
 
-- `counts`: a raw count matrix with genes as rows and cells as columns.
-- `rownames(counts)`: gene names.
-- `colnames(counts)`: cell names.
-- `cluster.id`: a vector of cluster labels, length equal to `ncol(counts)`.
-- `sample.id`: an optional sample or batch vector, length equal to `ncol(counts)`.
-- `markers`: a named list of known marker genes, where each list name is a cell type.
+The package includes 109 computational reference/mapping files (about 99 MB).
+Historical snapshots, previous rebuild backups, upstream construction-only
+objects and historical audit catalogs are not runtime dependencies.
+All previously available methods, species, tissues and fitted/unseen brain or
+heart CAMERA-A modes are retained. Updating models requires compatible schemas,
+gene order, label order, dimensions and matched projections/mappings.
 
-## Quick Example With Simulated Data
+No fixed file or component hash is required to run a model. Stable reference-ID
+filenames are listed in `r/registry/REFERENCE_INVENTORY.json`; see
+`REFERENCE_UPDATES.md`. Observed hashes in job outputs provide provenance only.
+Input/configuration changes during one read can still be rejected to avoid an
+inconsistent job. Structural and numerical model checks remain active.
 
-```r
-library(CAMERA)
+The package's resource limits remain 5,000 cells, 2 million nonzero entries and
+64 MiB input/expanded text; the separately deployed website is not modified by
+this package release. No environment or reference is downloaded during inference.
 
-set.seed(1)
+## GitHub distribution
 
-counts <- matrix(rpois(60 * 18, lambda = 2), nrow = 60, ncol = 18)
-rownames(counts) <- paste0("Gene", seq_len(nrow(counts)))
-colnames(counts) <- paste0("Cell", seq_len(ncol(counts)))
-
-cluster.id <- rep(c("ClusterA", "ClusterB", "ClusterC"), each = 6)
-sample.id <- rep(c("Sample1", "Sample2"), length.out = ncol(counts))
-
-markers <- list(
-  TypeA = c("Gene1", "Gene2", "Gene3"),
-  TypeB = c("Gene10", "Gene11", "Gene12"),
-  TypeC = c("Gene20", "Gene21", "Gene22")
-)
-
-res <- camera(
-  object = counts,
-  cluster.id = cluster.id,
-  sample.id = sample.id,
-  markers = markers,
-  min.ccells = 2,
-  max.genes = Inf,
-  mod = "all",
-  num.core = 1,
-  verbose = TRUE
-)
-
-res$metadata
-res$prediction
-res$ude
-```
-
-Notes:
-
-- Use at least three clusters for `camera()`.
-- Use at least 20 genes after filtering.
-- Use `num.core = 1` while debugging.
-- Set `mod = "all"` to skip the preliminary cluster-combination step.
-
-## Core Functions
-
-### `camera()`
-
-Runs the main marker-detection and optional cell-type prediction workflow.
-
-```r
-res <- camera(
-  object = counts,
-  cluster.id = cluster.id,
-  sample.id = sample.id,
-  markers = markers,
-  max.genes = 100,
-  min.ccells = 10,
-  up.thr = 0.9,
-  num.core = 1
-)
-```
-
-Returns a list containing marker genes, metadata, model fits, and, when markers are supplied, prediction scores and marker overlaps.
-
-### `FindAllUniqueMarkers()`
-
-Runs pairwise Firth logistic regression across clusters and combines p-values for each cluster.
-
-```r
-model_fits <- FindAllUniqueMarkers(
-  data.use = log1p(counts),
-  sample.id = sample.id,
-  cluster.id = cluster.id,
-  up.thr = 0.9,
-  num.core = 1
-)
-```
-
-
-### `AddMarkers()`
-
-Adds marker-based predictions to an existing CAMERA result that already contains `ModelFits` with `genescore`.
-
-```r
-res2 <- AddMarkers(res, markers)
-res2$metadata
-```
-
-
-### `pairwise_de()`
-
-Runs pairwise linear or logistic regression as an alternative marker model.
-
-```r
-de_linear <- pairwise_de(
-  data = log1p(counts),
-  cluster.id = cluster.id,
-  sample.id = sample.id,
-  test = "linear",
-  num.core = 1
-)
-```
-
-### `camera_cluster()`
-
-Runs the full clustering workflow: Seurat preprocessing, PCA, UMAP, iterative clustering, and cluster merging.
-
-```r
-cluster_res <- camera_cluster(
-  counts = counts,
-  sample_info = sample.id,
-  nfeatures = 2000,
-  npcs = 20,
-  loop.max = 5,
-  k = 20,
-  min.cells = 50,
-  min.de = 20
-)
-```
-
-The output is a data frame with cell IDs, optional sample IDs, UMAP coordinates, iterative cluster labels, and final cluster labels.
-
-
-## Plotting Helpers
-
-```r
-p1 <- PlotModelScore(res)
-p2 <- PlotMarkerExpr(res, counts, ntop = 3)
-```
-
-`PlotModelScore()` returns a ggplot object. `PlotMarkerExpr()` returns a ComplexHeatmap object.
-
-## Suggested Minimal Workflow
-
-```r
-library(CAMERA)
-
-res <- camera(
-  object = counts,
-  cluster.id = cluster.id,
-  sample.id = sample.id,
-  markers = NULL,
-  max.genes = Inf,
-  min.ccells = 5,
-  mod = "all",
-  num.core = 1
-)
-
-res$ude
-res$ModelScores
-res$prediction
-```
-
-## Troubleshooting
-
-- If `camera()` reports too few genes, increase `max.genes`, lower `lfc`, or verify that the input matrix has enough expressed genes.
-- If `camera()` reports too few clusters, provide at least three clusters.
-- If marker prediction returns `* Loss of match *`, check whether marker gene capitalization matches the expression matrix row names.
-- If C++ clustering functions fail to load, reinstall the package from source on the target machine.
-- If `logistf` or `presto` is missing, install them before running the main CAMERA workflow.
+Commit source files, not `.development/`, build archives or compiled objects;
+`.gitignore` excludes these. Attach built archives to Releases if needed.
+Code is covered by the declared license. Upstream reference redistribution
+status remains as described in `inst/r/REDISTRIBUTION_NOTICE.md`; this technical
+cleanup does not provide new public redistribution permissions.

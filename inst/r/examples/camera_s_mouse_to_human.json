@@ -1,0 +1,16 @@
+{
+  "job_id": "camera_s_mouse_to_human",
+  "method": "CAMERA-S",
+  "species": "mouse",
+  "tissue": "bone marrow",
+  "reference_id": "development.camera_s.bone_marrow.linear_raw.v1",
+  "input": {
+    "format": "10x_mtx",
+    "path": "tests/fixtures/camera_s_mouse_to_human"
+  },
+  "parameters": {
+    "reference_species": "human",
+    "mapping_direction": "mouse_to_human"
+  },
+  "output_dir": "jobs/camera_s_mouse_to_human"
+}

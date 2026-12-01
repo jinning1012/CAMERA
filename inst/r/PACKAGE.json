@@ -1,0 +1,6 @@
+{
+  "name": "CAMERA-WebTools",
+  "packaging_version": "portable-v1.2-brain-full16",
+  "schema": "camera-portable-1",
+  "production_activation": false
+}

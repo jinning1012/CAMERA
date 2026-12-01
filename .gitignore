@@ -1,0 +1,9 @@
+.development/
+*.tar.gz
+*.Rcheck/
+.Rhistory
+.RData
+.Ruserdata
+src/*.o
+src/*.so
+src/*.dll

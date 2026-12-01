@@ -9,6 +9,8 @@ AddMarkers(res, markers, ntop = NULL)
 \arguments{
 \item{res}{A camera output list involoving at least ModelFits}
 
+\item{ntop}{Optional number of top marker genes used by the legacy prediction calculation. NULL retains its default behavior.}
+
 \item{markers}{Marker list with name being cell type names}
 }
 \value{

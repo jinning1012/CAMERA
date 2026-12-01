@@ -33,21 +33,23 @@ camera(
 
 \item{similar.gene}{Integer value as the number of top expressed genes in considering combining clusters before DE test}
 
-\item{similar.pct}{Numeric value in \link{0,1} as the threshold to combine clusters before DE test when either two cluster have enough overlapped highly expressed genes. Default is 0.8.}
+\item{similar.pct}{Numeric value in \code{[0,1]} as the threshold to combine clusters before DE test when either two cluster have enough overlapped highly expressed genes. Default is 0.9.}
 
-\item{lfc}{Limit testing to genes which show the maximum on average X-fold difference (log-scale) between the interested clusters and the rest others. Default is 0.5.}
+\item{lfc}{Limit testing to genes which show the maximum on average X-fold difference (log-scale) between the interested clusters and the rest others. Default is 0.1.}
 
 \item{min.ccells}{Minimum number of cells in each cluster required. Default is 10.}
 
 \item{max.cellsp}{Maximum downsamplng ratio (from 0 to 1); if NULL than all cells will be used in computation}
 
-\item{max.genes}{Maximum number of highly expressed genes in each cluster required. Default is 100.}
+\item{max.genes}{Maximum number of highly expressed genes in each cluster required. Default is 50.}
 
 \item{mod}{Character as "combine" or "all", specifying if combining similar clusters or not before DE test. Default is "combine"}
 
-\item{up.thr}{Numberic value in \link{0,1} as the proportion of the remaining clusters in which a gene is upregulated in the interested group compared with it. Highter, the more strict. Default 0.9.}
+\item{up.thr}{Numberic value in \code{[0,1]} as the proportion of the remaining clusters in which a gene is upregulated in the interested group compared with it. Highter, the more strict. Default 0.9.}
 
-\item{num.core}{Number of cores in multi-threaded running. Default is 1.}
+\item{num.core}{Number of cores in multi-threaded running. Default is 10.}
+
+\item{ntop}{Optional number of top marker genes passed to legacy prediction. NULL preserves the legacy default.}
 
 \item{verbose}{Bool indicator to print the messages}
 }
@@ -57,3 +59,5 @@ A list of "ude", "prediction", "ModelScores" and "ModelFits"
 \description{
 Run CAMERA to detect uniquely expressed marker genes and perform automatic cell type annotation in scRNA-seq data analysis.
 }
+
+\seealso{\code{\link{camera_marker}} is the recommended public marker entry point.}

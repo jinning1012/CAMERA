@@ -1,0 +1,38 @@
+library(CAMERA)
+root <- system.file("r", package = "CAMERA", mustWork = TRUE)
+stopifnot(identical(formals(camera_marker), formals(camera)))
+options <- get_supported_options()
+brain <- Filter(function(x) identical(x$method,"CAMERA-A") && identical(x$tissue,"brain"), options$contexts)
+stopifnot(length(brain)==32L, all(vapply(brain,function(x)isTRUE(x$development_available),logical(1))))
+out <- tempfile("camera-package-tests-"); dir.create(out)
+for (f in list.files(file.path(root,"examples"),"[.]json$",full.names=TRUE)) {
+  config <- jsonlite::read_json(f)
+  name <- sub("[.]json$","",basename(f))
+  input <- config$input
+  if (!startsWith(input$path,"/")) input$path <- file.path(root,input$path)
+  result <- run_camera(input, config$method, config$species, config$tissue,
+    file.path(out,name), parameters=config$parameters, reference_id=config$reference_id)
+  if(!isTRUE(result$ok)) stop(name,": ",result$error$message)
+  actual <- readRDS(file.path(result$output_dir,"predictions.rds"))
+  expected <- readRDS(file.path(root,"tests/expected",paste0(name,".rds")))
+  stopifnot(isTRUE(all.equal(actual,expected,tolerance=1e-10)),identical(actual$labels,expected$labels),identical(actual$cluster,expected$cluster))
+  cat("PASS",name,"\n")
+}
+# Exercise the compiled clustering backend and both legacy marker entry points.
+set.seed(71)
+groups <- rep(c("A","B","C"),each=30)
+counts <- matrix(rpois(150*90,lambda=2),150,90,dimnames=list(paste0("G",1:150),paste0("C",1:90)))
+for(i in 1:3) counts[((i-1)*40+1):(i*40),groups==c("A","B","C")[i]] <- counts[((i-1)*40+1):(i*40),groups==c("A","B","C")[i]]+12
+counts <- methods::as(counts,"dgCMatrix")
+args <- list(object=counts,cluster.id=groups,num.core=1,max.genes=30,mod="all",verbose=FALSE)
+set.seed(81); old <- do.call(camera,args)
+set.seed(81); wrapped <- do.call(camera_marker,args)
+stopifnot(identical(old,wrapped),all(c("ude","metadata","ModelFits") %in% names(wrapped)))
+args$markers <- list(A=paste0("G",1:40),B=paste0("G",41:80),C=paste0("G",81:120))
+set.seed(81); old <- do.call(camera,args)
+set.seed(81); wrapped <- do.call(camera_marker,args)
+stopifnot(identical(old,wrapped),"prediction" %in% names(wrapped))
+set.seed(91)
+cl <- camera_cluster(counts,nfeatures=120,npcs=5,loop.max=2,k=10,min.cells=20,min.de=5)
+stopifnot(identical(cl$cell.id,colnames(counts)),nrow(cl)==90L,all(is.finite(cl$UMAP_1)),!anyNA(cl$final_cluster))
+cat("PASS marker compatibility and compiled clustering\n")

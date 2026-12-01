@@ -1,0 +1,5 @@
+{
+  "version": "3.0.1",
+  "reference_policy": "runtime_files_only",
+  "fixed_hash_gates": false
+}

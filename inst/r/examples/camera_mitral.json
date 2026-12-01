@@ -1,0 +1,13 @@
+{
+  "job_id": "camera_mitral",
+  "method": "CAMERA",
+  "species": "human",
+  "tissue": "mitral_valve",
+  "reference_id": "candidate.cardiac_sample_balanced_full.human.mitral_valve.within_region_METATF",
+  "input": {
+    "format": "10x_mtx",
+    "path": "tests/fixtures/camera_mitral"
+  },
+  "parameters": {},
+  "output_dir": "jobs/camera_mitral"
+}

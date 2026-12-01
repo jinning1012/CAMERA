@@ -24,7 +24,9 @@ camera_cluster(
 \item{sample_info}{A character vector of length equal to the number of columns in counts,
 indicating the sample origin of each cell. Default is NULL.}
 
-\item{npcs}{Integer. Number of principal components to use for clustering and UMAP. Default is 20.}
+\item{nfeatures}{Number of variable features used for preprocessing. Default 2000.}
+
+\item{npcs}{Integer. Number of principal components to use for clustering and UMAP. Default is 30.}
 
 \item{loop.max}{Integer. Maximum number of iterative rounds for sub-clustering. Default is 5.}
 

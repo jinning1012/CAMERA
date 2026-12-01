@@ -1,0 +1,8 @@
+name: camera-webtools
+channels:
+  - conda-forge
+dependencies:
+  - r-base=4.4.3
+  - r-matrix=1.7_3
+  - r-jsonlite=2.0.0
+  - r-digest=0.6.37

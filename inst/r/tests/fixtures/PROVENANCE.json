@@ -1,0 +1,126 @@
+{
+  "synthetic": true,
+  "seed_rule": "1300 + case_index",
+  "distribution": "independent Poisson(4)",
+  "cells_per_case": 16,
+  "no_patient_or_training_query_data": true,
+  "scope": "Engineering and numerical equivalence only; anatomical labels declare test configurations, not real SAN/brain/EC samples",
+  "cases": [
+    {
+      "name": "camera_lung",
+      "method": "CAMERA",
+      "species": "human",
+      "tissue": "lung",
+      "id": "candidate.ultrafast_atlas.human__lung",
+      "parameters": []
+    },
+    {
+      "name": "camera_mitral",
+      "method": "CAMERA",
+      "species": "human",
+      "tissue": "heart",
+      "id": "candidate.cardiac_sample_balanced_full.human.mitral_valve.within_region_METATF",
+      "parameters": {
+        "anatomical_region": "mitral_valve"
+      }
+    },
+    {
+      "name": "camera_a_cardiac_seen",
+      "method": "CAMERA-A",
+      "species": "human",
+      "tissue": "heart",
+      "id": "development.cardiac_camera_a.human.heart.20261027.v1",
+      "parameters": {
+        "anatomical_region": "mitral_valve",
+        "mapping_mode": "auto"
+      }
+    },
+    {
+      "name": "camera_a_cardiac_unseen",
+      "method": "CAMERA-A",
+      "species": "human",
+      "tissue": "heart",
+      "id": "development.cardiac_camera_a.human.heart.20261027.v1",
+      "parameters": {
+        "anatomical_region": "sinoatrial_node",
+        "mapping_mode": "unseen_identity"
+      }
+    },
+    {
+      "name": "camera_a_brain_human_seen",
+      "method": "CAMERA-A",
+      "species": "human",
+      "tissue": "brain",
+      "id": "development.brain_camera_a.curated.human",
+      "parameters": {
+        "anatomical_region": "frontal_cortex",
+        "mapping_mode": "auto"
+      }
+    },
+    {
+      "name": "camera_a_brain_human_unseen",
+      "method": "CAMERA-A",
+      "species": "human",
+      "tissue": "brain",
+      "id": "development.brain_camera_a.curated.human",
+      "parameters": {
+        "anatomical_region": "hippocampus",
+        "mapping_mode": "unseen_identity"
+      }
+    },
+    {
+      "name": "camera_a_brain_mouse_seen",
+      "method": "CAMERA-A",
+      "species": "mouse",
+      "tissue": "brain",
+      "id": "development.brain_camera_a.curated.mouse",
+      "parameters": {
+        "anatomical_region": "hippocampus",
+        "mapping_mode": "auto"
+      }
+    },
+    {
+      "name": "camera_a_brain_mouse_unseen",
+      "method": "CAMERA-A",
+      "species": "mouse",
+      "tissue": "brain",
+      "id": "development.brain_camera_a.curated.mouse",
+      "parameters": {
+        "anatomical_region": "frontal_cortex",
+        "mapping_mode": "unseen_identity"
+      }
+    },
+    {
+      "name": "camera_t",
+      "method": "CAMERA-T",
+      "species": "human",
+      "tissue": "lung",
+      "id": "development.camera_t.ec323.model2.full.20261028.v1",
+      "parameters": {
+        "endothelial_only": true
+      }
+    },
+    {
+      "name": "camera_s_human_to_mouse",
+      "method": "CAMERA-S",
+      "species": "human",
+      "tissue": "bone marrow",
+      "id": "development.camera_s.bone_marrow.linear_raw.v1",
+      "parameters": {
+        "reference_species": "mouse",
+        "mapping_direction": "human_to_mouse"
+      }
+    },
+    {
+      "name": "camera_s_mouse_to_human",
+      "method": "CAMERA-S",
+      "species": "mouse",
+      "tissue": "bone marrow",
+      "id": "development.camera_s.bone_marrow.linear_raw.v1",
+      "parameters": {
+        "reference_species": "human",
+        "mapping_direction": "mouse_to_human"
+      }
+    }
+  ]
+}

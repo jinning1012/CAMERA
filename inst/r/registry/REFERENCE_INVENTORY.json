@@ -1,0 +1,758 @@
+[
+  {
+    "reference_id": "development.cardiac_camera_a.human.heart.20261027.v1",
+    "file_path": "references/store/a_h_heart.rds",
+    "methods": [
+      "CAMERA-A"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.adipose_tissue.linear_raw.v1",
+    "file_path": "references/store/s_h_adipose_tissue.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.amygdala.linear_raw.v1",
+    "file_path": "references/store/s_h_amygdala.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.aorta.linear_raw.v1",
+    "file_path": "references/store/s_h_aorta.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.basal_forebrain.linear_raw.v1",
+    "file_path": "references/store/s_h_basal_forebrain.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.bladder_organ.linear_raw.v1",
+    "file_path": "references/store/s_h_bladder_organ.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.blood.linear_raw.v1",
+    "file_path": "references/store/s_h_blood.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.bone_marrow.linear_raw.v1",
+    "file_path": "references/store/s_h_bone_marrow.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.breast.linear_raw.v1",
+    "file_path": "references/store/s_h_breast.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.cerebellum.linear_raw.v1",
+    "file_path": "references/store/s_h_cerebellum.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.eye.linear_raw.v1",
+    "file_path": "references/store/s_h_eye.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.frontal_cortex.linear_raw.v1",
+    "file_path": "references/store/s_h_frontal_cortex.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_s.hippocampus.linear_raw.v1",
+    "file_path": "references/store/s_h_hippocampus.rds",
+    "methods": [
+      "CAMERA-S"
+    ]
+  },
+  {
+    "reference_id": "development.camera_t.ec323.model2.full.20261028.v1",
+    "file_path": "references/store/t_h_cross_tissue_endothelial.rds",
+    "methods": [
+      "CAMERA-T"
+    ]
+  },
+  {
+    "reference_id": "development.brain_camera_a.full16.human",
+    "file_path": "references/store/a_h_brain.rds",
+    "methods": [
+      "CAMERA-A"
+    ]
+  },
+  {
+    "reference_id": "development.brain_camera_a.full16.mouse",
+    "file_path": "references/store/a_m_brain.rds",
+    "methods": [
+      "CAMERA-A"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__adipose_tissue",
+    "file_path": "references/store/std_h_adipose_tissue.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__amygdala",
+    "file_path": "references/store/std_h_amygdala.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__aorta",
+    "file_path": "references/store/std_h_aorta.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.aortic_valve.within_region_METATF",
+    "file_path": "references/store/std_h_aortic_valve.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.apex_of_heart.within_region_METATF",
+    "file_path": "references/store/std_h_apex_of_heart.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.apical_region_of_left_ventricle.within_region_METATF",
+    "file_path": "references/store/std_h_apical_region_of_left_ventricle.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.apical_region_of_right_ventricle.within_region_METATF",
+    "file_path": "references/store/std_h_apical_region_of_right_ventricle.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.aorta.within_region_METATF",
+    "file_path": "references/store/std_h_ascending_aorta.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__basal_forebrain",
+    "file_path": "references/store/std_h_basal_forebrain.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__bladder_organ",
+    "file_path": "references/store/std_h_bladder_organ.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__blood",
+    "file_path": "references/store/std_h_blood.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__bone_marrow",
+    "file_path": "references/store/std_h_bone_marrow.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__breast",
+    "file_path": "references/store/std_h_breast.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.cardiac_atrium.within_region_METATF",
+    "file_path": "references/store/std_h_cardiac_atrium.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.cardiac_ventricle.within_region_METATF",
+    "file_path": "references/store/std_h_cardiac_ventricle.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__cartilage_tissue",
+    "file_path": "references/store/std_h_cartilage_tissue.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__cerebellum",
+    "file_path": "references/store/std_h_cerebellum.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.circumflex_branch_of_left_coronary_artery.within_region_METATF",
+    "file_path": "references/store/std_h_circumflex_branch_of_left_coronary_artery.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__colon",
+    "file_path": "references/store/std_h_colon.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.coronary_artery.within_region_METATF",
+    "file_path": "references/store/std_h_coronary_artery.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.epicardial_fat.within_region_METATF",
+    "file_path": "references/store/std_h_epicardial_fat.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__esophagus_mucosa",
+    "file_path": "references/store/std_h_esophagus_mucosa.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__esophagus_muscularis_mucosa",
+    "file_path": "references/store/std_h_esophagus_muscularis_mucosa.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__eye",
+    "file_path": "references/store/std_h_eye.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__frontal_cortex",
+    "file_path": "references/store/std_h_frontal_cortex.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__heart",
+    "file_path": "references/store/std_h_heart.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__hippocampus",
+    "file_path": "references/store/std_h_hippocampus.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__hypothalamus",
+    "file_path": "references/store/std_h_hypothalamus.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.interventricular_septum.within_region_METATF",
+    "file_path": "references/store/std_h_interventricular_septum.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__kidney",
+    "file_path": "references/store/std_h_kidney.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__large_intestine",
+    "file_path": "references/store/std_h_large_intestine.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.left_anterior_descending_artery.within_region_METATF",
+    "file_path": "references/store/std_h_left_anterior_descending_artery.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.left_atrium_auricular_region.within_region_METATF",
+    "file_path": "references/store/std_h_left_atrium_auricular_region.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.left_cardiac_atrium.within_region_METATF",
+    "file_path": "references/store/std_h_left_cardiac_atrium.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.left_coronary_artery.within_region_METATF",
+    "file_path": "references/store/std_h_left_coronary_artery.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.left_ventricle.within_region_METATF",
+    "file_path": "references/store/std_h_left_ventricle.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__limbic_cortex",
+    "file_path": "references/store/std_h_limbic_cortex.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__liver",
+    "file_path": "references/store/std_h_liver.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__lung",
+    "file_path": "references/store/std_h_lung.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__lymph_node",
+    "file_path": "references/store/std_h_lymph_node.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__medulla_oblongata",
+    "file_path": "references/store/std_h_medulla_oblongata.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__midbrain",
+    "file_path": "references/store/std_h_midbrain.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.mitral_valve.within_region_METATF",
+    "file_path": "references/store/std_h_mitral_valve.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__muscle_tissue",
+    "file_path": "references/store/std_h_muscle_tissue.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__nose",
+    "file_path": "references/store/std_h_nose.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__occipital_cortex",
+    "file_path": "references/store/std_h_occipital_cortex.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__olfactory_cortex",
+    "file_path": "references/store/std_h_olfactory_cortex.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__pancreas",
+    "file_path": "references/store/std_h_pancreas.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__parietal_cortex",
+    "file_path": "references/store/std_h_parietal_cortex.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.brain_sample_balanced_full.human.pituitary_gland.within_region_METATF",
+    "file_path": "references/store/std_h_pituitary_gland.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__pons",
+    "file_path": "references/store/std_h_pons.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__prostate_gland",
+    "file_path": "references/store/std_h_prostate_gland.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.pulmonary_artery.within_region_METATF",
+    "file_path": "references/store/std_h_pulmonary_artery.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.pulmonary_valve.within_region_METATF",
+    "file_path": "references/store/std_h_pulmonary_valve.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__respiratory_airway",
+    "file_path": "references/store/std_h_respiratory_airway.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.right_cardiac_atrium.within_region_METATF",
+    "file_path": "references/store/std_h_right_cardiac_atrium.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.right_coronary_artery.within_region_METATF",
+    "file_path": "references/store/std_h_right_coronary_artery.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.right_ventricle.within_region_METATF",
+    "file_path": "references/store/std_h_right_ventricle.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__skin_of_body",
+    "file_path": "references/store/std_h_skin_of_body.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__spleen",
+    "file_path": "references/store/std_h_spleen.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__stomach",
+    "file_path": "references/store/std_h_stomach.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__temporal_cortex",
+    "file_path": "references/store/std_h_temporal_cortex.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__thalamus",
+    "file_path": "references/store/std_h_thalamus.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__thymus",
+    "file_path": "references/store/std_h_thymus.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__tonsil",
+    "file_path": "references/store/std_h_tonsil.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__trachea",
+    "file_path": "references/store/std_h_trachea.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.tricuspid_valve.within_region_METATF",
+    "file_path": "references/store/std_h_tricuspid_valve.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__uterus",
+    "file_path": "references/store/std_h_uterus.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.cardiac_sample_balanced_full.human.valve.within_region_METATF",
+    "file_path": "references/store/std_h_valve.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.human__vasculature",
+    "file_path": "references/store/std_h_vasculature.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__adipose_tissue",
+    "file_path": "references/store/std_m_adipose_tissue.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.brain_sample_balanced_full.mouse.amygdala.within_region_METATF",
+    "file_path": "references/store/std_m_amygdala.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__aorta",
+    "file_path": "references/store/std_m_aorta.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__basal_forebrain",
+    "file_path": "references/store/std_m_basal_forebrain.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__bladder_organ",
+    "file_path": "references/store/std_m_bladder_organ.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__blood",
+    "file_path": "references/store/std_m_blood.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__bone_marrow",
+    "file_path": "references/store/std_m_bone_marrow.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__brain",
+    "file_path": "references/store/std_m_brain.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__breast",
+    "file_path": "references/store/std_m_breast.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__cerebellum",
+    "file_path": "references/store/std_m_cerebellum.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__diaphragm",
+    "file_path": "references/store/std_m_diaphragm.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__eye",
+    "file_path": "references/store/std_m_eye.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__frontal_cortex",
+    "file_path": "references/store/std_m_frontal_cortex.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__heart",
+    "file_path": "references/store/std_m_heart.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.ultrafast_atlas.mouse__hippocampus",
+    "file_path": "references/store/std_m_hippocampus.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.brain_sample_balanced_curated.mouse.hypothalamus.within_region_METATF",
+    "file_path": "references/store/std_m_hypothalamus.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.brain_sample_balanced_curated.mouse.medulla_oblongata.within_region_METATF",
+    "file_path": "references/store/std_m_medulla_oblongata.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.brain_sample_balanced_curated.mouse.midbrain.within_region_METATF",
+    "file_path": "references/store/std_m_midbrain.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.brain_sample_balanced_curated.mouse.olfactory_cortex.within_region_METATF",
+    "file_path": "references/store/std_m_olfactory_cortex.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.brain_sample_balanced_full.mouse.pituitary_gland.within_region_METATF",
+    "file_path": "references/store/std_m_pituitary_gland.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.brain_sample_balanced_curated.mouse.pons.within_region_METATF",
+    "file_path": "references/store/std_m_pons.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  },
+  {
+    "reference_id": "candidate.brain_sample_balanced_curated.mouse.thalamus.within_region_METATF",
+    "file_path": "references/store/std_m_thalamus.rds",
+    "methods": [
+      "CAMERA"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "job_id": "camera_t",
+  "method": "CAMERA-T",
+  "species": "human",
+  "tissue": "lung",
+  "reference_id": "development.camera_t.ec323.model2.full.20261028.v1",
+  "input": {
+    "format": "10x_mtx",
+    "path": "tests/fixtures/camera_t"
+  },
+  "parameters": {
+    "endothelial_only": true
+  },
+  "output_dir": "jobs/camera_t"
+}

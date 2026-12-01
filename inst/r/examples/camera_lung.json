@@ -1,0 +1,13 @@
+{
+  "job_id": "camera_lung",
+  "method": "CAMERA",
+  "species": "human",
+  "tissue": "lung",
+  "reference_id": "candidate.ultrafast_atlas.human__lung",
+  "input": {
+    "format": "10x_mtx",
+    "path": "tests/fixtures/camera_lung"
+  },
+  "parameters": [],
+  "output_dir": "jobs/camera_lung"
+}

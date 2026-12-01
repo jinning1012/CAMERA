@@ -1,12 +1,16 @@
 Package: CAMERA
 Type: Package
-Title: CAMERA: Cell annotation using metabolic and regulator genes in single cell RNA sequencing data
-Version: 1.1.0
+Title: Cell Annotation, Marker Detection and Clustering
+Version: 3.0.1
 Authors@R: c(
     person("Jin", "Ning", role = c("aut", "cre"), email = "ningjin@stu.xjtu.edu.cn"),
     person("Shiquan", "Sun", role = "ctb")
   )
-Description: Provides a simplified raw-count CAMERA workflow for unique marker detection, cell-type prediction, and graph-based subclustering. The old CAMERA object class and multimodal dispatch have been removed; the main camera() function accepts raw counts directly.
+Description: Integrates frozen reference annotation with CAMERA, CAMERA-A,
+    CAMERA-T and CAMERA-S, legacy marker detection and graph-based clustering.
+    Provides run_camera(), camera_marker() and camera_cluster() while retaining
+    camera() as a compatible marker-analysis entry point. Reference resources
+    are bundled for offline use within authorized collaborations.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
@@ -16,9 +20,9 @@ Depends:
     R (>= 4.0.0)
 Imports:
     Rcpp,
-    RcppEigen,
-    RcppProgress,
     Matrix,
+    jsonlite,
+    digest,
     methods,
     stats,
     utils,
@@ -28,6 +32,7 @@ Imports:
     parallel,
     presto,
     Seurat,
+    SeuratObject (>= 5.0.0),
     RcppAnnoy,
     future,
     future.apply,
@@ -44,3 +49,6 @@ LinkingTo:
     RcppEigen,
     RcppProgress
 SystemRequirements: C++17
+Remotes: immunogenomics/presto
+URL: https://github.com/jinning1012/CAMERA
+BugReports: https://github.com/jinning1012/CAMERA/issues

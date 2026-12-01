@@ -71,7 +71,7 @@ CombinePValues = function(pvalues, weights=NULL){
 #' @param verbose Display a progress bar
 #' 
 #' @importFrom stats as.formula glm lm p.adjust pcauchy predict residuals
-#' 
+#'  
 #' 
 RegressOutMatrix = function(data.expr,
                             latent.data = NULL,
@@ -232,7 +232,9 @@ FindAllUniqueMarkers = function(data.use,
 
     res_firth = lapply(seq_len(nrow(resi)), function(k) {
       res_tmp = tryCatch({
-        filr = logistf(outcome ~ resi[k,])
+        # filr = logistf(outcome ~ resi[k,])
+        gene_expr <- as.numeric(resi[k, ])
+        filr <- logistf::logistf(outcome ~ gene_expr)
         res_tmp = c(beta=filr$coefficients[2], pvalue=filr$prob[2])
       },
       warning = function(war) {return(paste0('logistf warining: escape the gene ',rownames(resi)[k]))},
@@ -345,37 +347,76 @@ FindAllUniqueMarkers = function(data.use,
 #' @param cluster.id Character vector of cluster information in metadata. 
 #' @param sub.genes Subset of gene names. Default is NULL, then all genes will be used.
 #' 
-#' 
+#' @importFrom Matrix sparseMatrix
 #' @export
 #' 
 ComputePCT = function(counts, cluster.id = NULL, sub.genes = NULL){
-  if(!is.null(sub.genes)){
-    ## check if sub.genes exceed provided genes
-    if(!all(sub.genes %in% rownames(counts))){
-      stop(paste0("## Given genes in ComputePCT() exceed the range of all genes from counts data."))
+    ## check counts
+    if (is.null(rownames(counts))) {
+      stop("ComputePCT(): counts must have gene names as rownames.")
     }
-    counts = counts[sub.genes,]
-  }
-  ngene = nrow(counts)
-  ## if clusterid is blank, it means compute gene expression pct across all cells
-  if(is.null(cluster.id)){
-    out = apply(counts, 1, function(gene){
-      length(which(gene > 0))/length(gene)
-    })
-  }else{
-    groups = unique(cluster.id)
-    out = matrix(nrow = ngene, ncol = length(groups), dimnames = list(rownames(counts), groups))
-    for (ig in seq(length(groups))) {
-      group = groups[ig]
-      cells.1 = which(cluster.id == group)
-      #sub_cnt = matrix(counts[,cells.1], ncol = length(cells.1))
-      sub_cnt = counts[,cells.1, drop = F]
-      out[,ig] = apply(sub_cnt, 1, function(gene){
-        length(which(gene > 0))/length(gene)
-      })
+
+    ## subset genes
+    if (!is.null(sub.genes)) {
+      sub.genes <- unique(sub.genes)
+
+      missing.genes <- setdiff(sub.genes, rownames(counts))
+      if (length(missing.genes) > 0) {
+        stop(
+          "ComputePCT(): given genes exceed the range of genes in counts. Missing genes include: ",
+          paste(head(missing.genes, 10), collapse = ", "),
+          ifelse(length(missing.genes) > 10, " ...", "")
+        )
+      }
+
+      counts <- counts[sub.genes, , drop = FALSE]
     }
-  }
-  return(out)
+
+    ## binary expression matrix: gene x cell
+    expr.bin <- counts > 0
+
+    ## case 1: compute pct across all cells
+    if (is.null(cluster.id)) {
+      out <- Matrix::rowMeans(expr.bin)
+      names(out) <- rownames(counts)
+      return(out)
+    }
+
+    ## check cluster.id
+    if (length(cluster.id) != ncol(counts)) {
+      stop("ComputePCT(): length(cluster.id) must be equal to ncol(counts).")
+    }
+
+    if (any(is.na(cluster.id))) {
+      stop("ComputePCT(): cluster.id contains NA values.")
+    }
+
+    ## preserve the original order of cluster labels
+    groups <- unique(as.character(cluster.id))
+    cluster.factor <- factor(as.character(cluster.id), levels = groups)
+
+    ## cell x cluster indicator matrix
+    design <- Matrix::sparseMatrix(
+      i = seq_along(cluster.factor),
+      j = as.integer(cluster.factor),
+      x = 1,
+      dims = c(length(cluster.factor), length(groups)),
+      dimnames = list(colnames(counts), groups)
+    )
+
+    ## number of cells in each cluster
+    group.size <- as.numeric(table(cluster.factor)[groups])
+
+    ## gene x cluster: number of cells with expression > 0
+    pct <- expr.bin %*% design
+
+    ## divide by cluster size
+    pct <- sweep(as.matrix(pct), 2, group.size, "/")
+
+    rownames(pct) <- rownames(counts)
+    colnames(pct) <- groups
+
+    return(pct)
 }
 
 #'
@@ -772,6 +813,7 @@ AdjustUpregulation = function(modelfits, up.thr){
 #' @importFrom parallel mclapply
 #' @importFrom utils head
 #' @import dplyr
+#' @import presto
 #' 
 #' @export
 #' 
@@ -792,7 +834,7 @@ camera = function(object,
                   verbose = TRUE) {
     ## load in counts ##
     counts = object
-    counts = as.matrix(counts) ## in case computation burden
+    ## counts = as.matrix(counts) ## in case computation burden
     
     ###### filteration incase there is empty cell #####
     idx=which(colSums(counts)==0)
@@ -825,8 +867,9 @@ camera = function(object,
     }
 
 
+
     ## judge if the matrix has been normalized
-    if(any(counts %% 1 != 0)){
+    if(any(counts[,1] %% 1 != 0)){
         print("The input matrix has already been normalized.")
         data = counts
         
@@ -868,13 +911,12 @@ camera = function(object,
         rm(idx.sample)
     }
 
-    if(mod == "combine")
-	{	   
+    if(mod == "combine"){	   
     ##*************************************************##
-	##   Combining similar clusters before DE test     ##
-	##*************************************************##
+    ##   Combining similar clusters before DE test     ##
+    ##*************************************************##
     cat("## Combining similar clusters before DE test.\n")
-	## compute log2FC for each clusters ##
+    ## compute log2FC for each clusters ##
     clusters = unique(cluster.id)
 
     # TopGenes_bylogFC = mclapply(clusters, mc.cores = num.core, function(ident.1)
@@ -934,29 +976,29 @@ camera = function(object,
 
     
 
-    ##********************************************************##
+  ##********************************************************##
 	##   Removing clusters with few cells after combination   ##
 	##********************************************************##
     clusters = unique(cluster.id)
-	clusters.size = table(cluster.id)
+    clusters.size = table(cluster.id)
     clusters.filter = names(clusters.size)[clusters.size < min.ccells]
     if(length(clusters.filter) > 0){
-        for(mm in clusters.filter){
-        message(paste0("## Remove ",mm,": #cells =",clusters.size[mm]))
-        }
-        ## subset ##
-        idx.remain = which(cluster.id %in% setdiff(clusters, clusters.filter))
-        counts = counts[,idx.remain]
-        data = data[,idx.remain]
-        sample.id = sample.id[idx.remain]
-        cluster.id = cluster.id[idx.remain]
-        rm(idx.remain)
-    } ## end filter
-	
+          for(mm in clusters.filter){
+          message(paste0("## Remove ",mm,": #cells =",clusters.size[mm]))
+          }
+          ## subset ##
+          idx.remain = which(cluster.id %in% setdiff(clusters, clusters.filter))
+          counts = counts[,idx.remain]
+          data = data[,idx.remain]
+          sample.id = sample.id[idx.remain]
+          cluster.id = cluster.id[idx.remain]
+          rm(idx.remain)
+      } ## end filter
+    
     
     ##***********************************************************##
-	##   Selecting top highly expressed genes for each cluster   ##
-	##***********************************************************##
+    ##   Selecting top highly expressed genes for each cluster   ##
+    ##***********************************************************##
     if(max.genes != Inf) ## that means do not down to highly expressed genes
     {
         clusters = unique(cluster.id) ## update clusters
@@ -982,7 +1024,7 @@ camera = function(object,
         #names(TopGenes_bylogFC) = clusters
 
         ## ningjin
-        presto_de = wilcoxauc(data,cluster.id)
+        presto_de = presto::wilcoxauc(data,cluster.id)
         presto_de = presto_de %>% filter(logFC>lfc) %>% arrange(group,desc(logFC))
         TopGenes_bylogFC = lapply(clusters,function(x) head(presto_de$feature[presto_de$group==x],max.genes))
         
@@ -998,14 +1040,14 @@ camera = function(object,
         
     } ## end max gene fi
 
-	##########################################################
-	cat(paste("## ===== CAMERA INPUT INFORMATION ====## \n"))
-	cat(paste("## Number of total cells: ", ncol(data),"\n"))
-	cat(paste("## Number of total features: ", nrow(data),"\n"))
+    ##########################################################
+    cat(paste("## ===== CAMERA INPUT INFORMATION ====## \n"))
+    cat(paste("## Number of total cells: ", ncol(data),"\n"))
+    cat(paste("## Number of total features: ", nrow(data),"\n"))
     cat(paste("## Number of cell clusters: ", length(unique(cluster.id)),"\n"))
-	cat(paste("## Number of cores: ", num.core,"\n"))
-	cat(paste("## ========== END INFORMATION ============## \n"))
-	cat("\n")
+	  cat(paste("## Number of cores: ", num.core,"\n"))
+	  cat(paste("## ========== END INFORMATION ============## \n"))
+	  cat("\n")
 	
     if(nrow(data) < 20){
         stop("Too few genes (<20) were adopted in DE testing.")
@@ -1013,10 +1055,10 @@ camera = function(object,
     if(length(unique(cluster.id))<3){
         stop("Too few clusters (<3) were adopted in DE testing.")
     }
-	
-	##***********************************************************##
-	##                      main function                        ##
-	##***********************************************************##
+    
+    ##***********************************************************##
+    ##                      main function                        ##
+    ##***********************************************************##
     
     modelfits = FindAllUniqueMarkers(data,sample.id,cluster.id,up.thr,verbose,num.core)
     pct = ComputePCT(counts,cluster.id,allGenes(modelfits))

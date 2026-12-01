@@ -9,7 +9,7 @@ AdjustUpregulation(modelfits, up.thr)
 \arguments{
 \item{modelfits}{A list of results from FindAllUniqueMarkers}
 
-\item{up.thr}{Numeric value in \link{0,1} specifying the up-regulation threshold}
+\item{up.thr}{Numeric value in \code{[0,1]} specifying the up-regulation threshold}
 }
 \value{
 A list of results in the format of FindAllUniqueMarkers() output

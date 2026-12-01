@@ -1,0 +1,855 @@
+{
+  "package": "CAMERA",
+  "version": "3.0.1",
+  "policy": "inventory_only; no fixed checksum requirements",
+  "files": [
+    {
+      "path": "main.R",
+      "bytes": 3694
+    },
+    {
+      "path": "CAMERA_METHOD_PARAMETER_SCHEMA.json",
+      "bytes": 27016
+    },
+    {
+      "path": "PACKAGE.json",
+      "bytes": 152
+    },
+    {
+      "path": "README.md",
+      "bytes": 382
+    },
+    {
+      "path": "DEPLOYMENT_GUIDE.md",
+      "bytes": 382
+    },
+    {
+      "path": "REDISTRIBUTION_NOTICE.md",
+      "bytes": 1283
+    },
+    {
+      "path": "KNOWN_LIMITATIONS.md",
+      "bytes": 3214
+    },
+    {
+      "path": "README_CN.md",
+      "bytes": 382
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "bytes": 3823
+    },
+    {
+      "path": "BUILD_INFO.json",
+      "bytes": 98
+    },
+    {
+      "path": "R/job_logger.R",
+      "bytes": 4398
+    },
+    {
+      "path": "R/reference_validator.R",
+      "bytes": 1183
+    },
+    {
+      "path": "R/input_reader.R",
+      "bytes": 8046
+    },
+    {
+      "path": "R/output_writer.R",
+      "bytes": 9395
+    },
+    {
+      "path": "R/input_validation.R",
+      "bytes": 8603
+    },
+    {
+      "path": "R/reference_resolver.R",
+      "bytes": 3465
+    },
+    {
+      "path": "R/query_preprocessing.R",
+      "bytes": 320
+    },
+    {
+      "path": "R/camera_standard.R",
+      "bytes": 398
+    },
+    {
+      "path": "R/camera_engine.R",
+      "bytes": 20691
+    },
+    {
+      "path": "R/camera_s.R",
+      "bytes": 448
+    },
+    {
+      "path": "R/camera_s_parameters.R",
+      "bytes": 1780
+    },
+    {
+      "path": "R/camera_s_bundle.R",
+      "bytes": 8061
+    },
+    {
+      "path": "R/camera_a_parameters.R",
+      "bytes": 4344
+    },
+    {
+      "path": "R/camera_a_bundle.R",
+      "bytes": 8745
+    },
+    {
+      "path": "R/camera_a.R",
+      "bytes": 2027
+    },
+    {
+      "path": "R/unified_registry.R",
+      "bytes": 15951
+    },
+    {
+      "path": "R/camera_t.R",
+      "bytes": 5346
+    },
+    {
+      "path": "R/camera_a_brain.R",
+      "bytes": 10408
+    },
+    {
+      "path": "R/camera_home.R",
+      "bytes": 2829
+    },
+    {
+      "path": "core/02_metatf_functions.R",
+      "bytes": 38938
+    },
+    {
+      "path": "configs/cardiac_anatomical_vocabulary.json",
+      "bytes": 6098
+    },
+    {
+      "path": "configs/development_camera_s_bundles.json",
+      "bytes": 622655
+    },
+    {
+      "path": "configs/development_camera_a_bundles.json",
+      "bytes": 1013
+    },
+    {
+      "path": "configs/development_references.json",
+      "bytes": 43380
+    },
+    {
+      "path": "configs/development_registry.json",
+      "bytes": 487806
+    },
+    {
+      "path": "examples/camera_lung.json",
+      "bytes": 293
+    },
+    {
+      "path": "examples/camera_mitral.json",
+      "bytes": 348
+    },
+    {
+      "path": "examples/camera_a_cardiac_seen.json",
+      "bytes": 412
+    },
+    {
+      "path": "examples/camera_a_cardiac_unseen.json",
+      "bytes": 432
+    },
+    {
+      "path": "examples/camera_a_brain_human_seen.json",
+      "bytes": 413
+    },
+    {
+      "path": "examples/camera_a_brain_human_unseen.json",
+      "bytes": 432
+    },
+    {
+      "path": "examples/camera_a_brain_mouse_seen.json",
+      "bytes": 410
+    },
+    {
+      "path": "examples/camera_a_brain_mouse_unseen.json",
+      "bytes": 432
+    },
+    {
+      "path": "examples/camera_t.json",
+      "bytes": 331
+    },
+    {
+      "path": "examples/camera_s_human_to_mouse.json",
+      "bytes": 426
+    },
+    {
+      "path": "examples/camera_s_mouse_to_human.json",
+      "bytes": 426
+    },
+    {
+      "path": "tests/run_smoke_tests.R",
+      "bytes": 2044
+    },
+    {
+      "path": "environment/conda-linux-64.explicit.txt",
+      "bytes": 10951
+    },
+    {
+      "path": "environment/conda-package-manifest.json",
+      "bytes": 49101
+    },
+    {
+      "path": "environment/environment.yml",
+      "bytes": 139
+    },
+    {
+      "path": "environment/ENVIRONMENT_GUIDE.md",
+      "bytes": 3182
+    },
+    {
+      "path": "scripts/check_installation.R",
+      "bytes": 3393
+    },
+    {
+      "path": "scripts/install_environment.sh",
+      "bytes": 754
+    },
+    {
+      "path": "registry/REFERENCE_INVENTORY.json",
+      "bytes": 20145
+    },
+    {
+      "path": "tests/fixtures/PROVENANCE.json",
+      "bytes": 3526
+    },
+    {
+      "path": "tests/expected/camera_lung.rds",
+      "bytes": 47696
+    },
+    {
+      "path": "tests/expected/camera_mitral.rds",
+      "bytes": 5674
+    },
+    {
+      "path": "tests/expected/camera_a_cardiac_seen.rds",
+      "bytes": 193913
+    },
+    {
+      "path": "tests/expected/camera_a_cardiac_unseen.rds",
+      "bytes": 191536
+    },
+    {
+      "path": "tests/expected/camera_a_brain_human_seen.rds",
+      "bytes": 101150
+    },
+    {
+      "path": "tests/expected/camera_a_brain_human_unseen.rds",
+      "bytes": 71028
+    },
+    {
+      "path": "tests/expected/camera_a_brain_mouse_seen.rds",
+      "bytes": 263132
+    },
+    {
+      "path": "tests/expected/camera_a_brain_mouse_unseen.rds",
+      "bytes": 263169
+    },
+    {
+      "path": "tests/expected/camera_t.rds",
+      "bytes": 266322
+    },
+    {
+      "path": "tests/expected/camera_s_human_to_mouse.rds",
+      "bytes": 31081
+    },
+    {
+      "path": "tests/expected/camera_s_mouse_to_human.rds",
+      "bytes": 39230
+    },
+    {
+      "path": "tests/fixtures/camera_lung/matrix.mtx",
+      "bytes": 139801
+    },
+    {
+      "path": "tests/fixtures/camera_lung/features.tsv",
+      "bytes": 35943
+    },
+    {
+      "path": "tests/fixtures/camera_lung/barcodes.tsv",
+      "bytes": 288
+    },
+    {
+      "path": "tests/fixtures/camera_mitral/matrix.mtx",
+      "bytes": 42323
+    },
+    {
+      "path": "tests/fixtures/camera_mitral/features.tsv",
+      "bytes": 11231
+    },
+    {
+      "path": "tests/fixtures/camera_mitral/barcodes.tsv",
+      "bytes": 288
+    },
+    {
+      "path": "tests/fixtures/camera_a_cardiac_seen/matrix.mtx",
+      "bytes": 227762
+    },
+    {
+      "path": "tests/fixtures/camera_a_cardiac_seen/features.tsv",
+      "bytes": 56998
+    },
+    {
+      "path": "tests/fixtures/camera_a_cardiac_seen/barcodes.tsv",
+      "bytes": 288
+    },
+    {
+      "path": "tests/fixtures/camera_a_cardiac_unseen/matrix.mtx",
+      "bytes": 228341
+    },
+    {
+      "path": "tests/fixtures/camera_a_cardiac_unseen/features.tsv",
+      "bytes": 56998
+    },
+    {
+      "path": "tests/fixtures/camera_a_cardiac_unseen/barcodes.tsv",
+      "bytes": 288
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_human_seen/matrix.mtx",
+      "bytes": 73417
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_human_seen/features.tsv",
+      "bytes": 21656
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_human_seen/barcodes.tsv",
+      "bytes": 219
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_human_seen/provenance.json",
+      "bytes": 342
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_human_unseen/matrix.mtx",
+      "bytes": 73417
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_human_unseen/features.tsv",
+      "bytes": 21656
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_human_unseen/barcodes.tsv",
+      "bytes": 219
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_human_unseen/provenance.json",
+      "bytes": 342
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_mouse_seen/matrix.mtx",
+      "bytes": 100126
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_mouse_seen/features.tsv",
+      "bytes": 28976
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_mouse_seen/barcodes.tsv",
+      "bytes": 219
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_mouse_seen/provenance.json",
+      "bytes": 342
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_mouse_unseen/matrix.mtx",
+      "bytes": 100126
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_mouse_unseen/features.tsv",
+      "bytes": 28976
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_mouse_unseen/barcodes.tsv",
+      "bytes": 219
+    },
+    {
+      "path": "tests/fixtures/camera_a_brain_mouse_unseen/provenance.json",
+      "bytes": 342
+    },
+    {
+      "path": "tests/fixtures/camera_t/matrix.mtx",
+      "bytes": 144857
+    },
+    {
+      "path": "tests/fixtures/camera_t/features.tsv",
+      "bytes": 37166
+    },
+    {
+      "path": "tests/fixtures/camera_t/barcodes.tsv",
+      "bytes": 288
+    },
+    {
+      "path": "tests/fixtures/camera_s_human_to_mouse/matrix.mtx",
+      "bytes": 117005
+    },
+    {
+      "path": "tests/fixtures/camera_s_human_to_mouse/features.tsv",
+      "bytes": 30352
+    },
+    {
+      "path": "tests/fixtures/camera_s_human_to_mouse/barcodes.tsv",
+      "bytes": 288
+    },
+    {
+      "path": "tests/fixtures/camera_s_mouse_to_human/matrix.mtx",
+      "bytes": 125024
+    },
+    {
+      "path": "tests/fixtures/camera_s_mouse_to_human/features.tsv",
+      "bytes": 32409
+    },
+    {
+      "path": "tests/fixtures/camera_s_mouse_to_human/barcodes.tsv",
+      "bytes": 288
+    },
+    {
+      "path": "references/store/std_h_skin_of_body.rds",
+      "bytes": 419234
+    },
+    {
+      "path": "references/store/std_h_vasculature.rds",
+      "bytes": 71042
+    },
+    {
+      "path": "references/store/std_m_diaphragm.rds",
+      "bytes": 19277
+    },
+    {
+      "path": "references/store/s_h_adipose_tissue.rds",
+      "bytes": 12588
+    },
+    {
+      "path": "references/store/s_h_amygdala.rds",
+      "bytes": 3604
+    },
+    {
+      "path": "references/store/s_h_aorta.rds",
+      "bytes": 2427
+    },
+    {
+      "path": "references/store/s_h_cerebellum.rds",
+      "bytes": 18693
+    },
+    {
+      "path": "references/store/s_h_frontal_cortex.rds",
+      "bytes": 27377
+    },
+    {
+      "path": "references/store/std_h_amygdala.rds",
+      "bytes": 35264
+    },
+    {
+      "path": "references/store/std_h_cartilage_tissue.rds",
+      "bytes": 85637
+    },
+    {
+      "path": "references/store/std_h_cerebellum.rds",
+      "bytes": 101785
+    },
+    {
+      "path": "references/store/std_h_hypothalamus.rds",
+      "bytes": 49943
+    },
+    {
+      "path": "references/store/std_h_interventricular_septum.rds",
+      "bytes": 235789
+    },
+    {
+      "path": "references/store/std_h_prostate_gland.rds",
+      "bytes": 336840
+    },
+    {
+      "path": "references/store/std_h_right_cardiac_atrium.rds",
+      "bytes": 151852
+    },
+    {
+      "path": "references/store/std_h_right_ventricle.rds",
+      "bytes": 246464
+    },
+    {
+      "path": "references/store/std_h_uterus.rds",
+      "bytes": 234052
+    },
+    {
+      "path": "references/store/std_m_blood.rds",
+      "bytes": 110926
+    },
+    {
+      "path": "references/store/std_m_heart.rds",
+      "bytes": 278327
+    },
+    {
+      "path": "references/store/s_h_basal_forebrain.rds",
+      "bytes": 7836
+    },
+    {
+      "path": "references/store/s_h_hippocampus.rds",
+      "bytes": 16482
+    },
+    {
+      "path": "references/store/std_h_apical_region_of_left_ventricle.rds",
+      "bytes": 242506
+    },
+    {
+      "path": "references/store/std_h_cardiac_atrium.rds",
+      "bytes": 517607
+    },
+    {
+      "path": "references/store/std_h_esophagus_mucosa.rds",
+      "bytes": 123144
+    },
+    {
+      "path": "references/store/std_h_limbic_cortex.rds",
+      "bytes": 26001
+    },
+    {
+      "path": "references/store/std_h_liver.rds",
+      "bytes": 322258
+    },
+    {
+      "path": "references/store/std_h_mitral_valve.rds",
+      "bytes": 105950
+    },
+    {
+      "path": "references/store/std_h_parietal_cortex.rds",
+      "bytes": 26794
+    },
+    {
+      "path": "references/store/std_h_thalamus.rds",
+      "bytes": 41954
+    },
+    {
+      "path": "references/store/std_m_adipose_tissue.rds",
+      "bytes": 202441
+    },
+    {
+      "path": "references/store/std_m_eye.rds",
+      "bytes": 372661
+    },
+    {
+      "path": "references/store/s_h_bone_marrow.rds",
+      "bytes": 45803
+    },
+    {
+      "path": "references/store/s_h_eye.rds",
+      "bytes": 22362
+    },
+    {
+      "path": "references/store/std_h_aorta.rds",
+      "bytes": 196811
+    },
+    {
+      "path": "references/store/std_h_blood.rds",
+      "bytes": 483655
+    },
+    {
+      "path": "references/store/std_h_circumflex_branch_of_left_coronary_artery.rds",
+      "bytes": 356680
+    },
+    {
+      "path": "references/store/std_h_kidney.rds",
+      "bytes": 713646
+    },
+    {
+      "path": "references/store/std_h_left_cardiac_atrium.rds",
+      "bytes": 269314
+    },
+    {
+      "path": "references/store/std_h_lymph_node.rds",
+      "bytes": 940681
+    },
+    {
+      "path": "references/store/std_h_muscle_tissue.rds",
+      "bytes": 425191
+    },
+    {
+      "path": "references/store/std_h_pituitary_gland.rds",
+      "bytes": 103754
+    },
+    {
+      "path": "references/store/std_h_thymus.rds",
+      "bytes": 1067228
+    },
+    {
+      "path": "references/store/std_m_amygdala.rds",
+      "bytes": 148908
+    },
+    {
+      "path": "references/store/std_m_breast.rds",
+      "bytes": 65699
+    },
+    {
+      "path": "references/store/std_m_midbrain.rds",
+      "bytes": 233085
+    },
+    {
+      "path": "references/store/s_h_bladder_organ.rds",
+      "bytes": 6602
+    },
+    {
+      "path": "references/store/std_h_aortic_valve.rds",
+      "bytes": 136333
+    },
+    {
+      "path": "references/store/std_h_bone_marrow.rds",
+      "bytes": 713048
+    },
+    {
+      "path": "references/store/std_h_cardiac_ventricle.rds",
+      "bytes": 546572
+    },
+    {
+      "path": "references/store/std_h_coronary_artery.rds",
+      "bytes": 729994
+    },
+    {
+      "path": "references/store/std_h_eye.rds",
+      "bytes": 519054
+    },
+    {
+      "path": "references/store/std_h_frontal_cortex.rds",
+      "bytes": 147299
+    },
+    {
+      "path": "references/store/std_h_left_anterior_descending_artery.rds",
+      "bytes": 295371
+    },
+    {
+      "path": "references/store/std_h_pulmonary_valve.rds",
+      "bytes": 137474
+    },
+    {
+      "path": "references/store/std_h_trachea.rds",
+      "bytes": 817915
+    },
+    {
+      "path": "references/store/std_m_bladder_organ.rds",
+      "bytes": 83489
+    },
+    {
+      "path": "references/store/std_m_hippocampus.rds",
+      "bytes": 347021
+    },
+    {
+      "path": "references/store/s_h_blood.rds",
+      "bytes": 13963
+    },
+    {
+      "path": "references/store/t_h_cross_tissue_endothelial.rds",
+      "bytes": 9078837
+    },
+    {
+      "path": "references/store/std_h_apex_of_heart.rds",
+      "bytes": 293901
+    },
+    {
+      "path": "references/store/std_h_breast.rds",
+      "bytes": 752391
+    },
+    {
+      "path": "references/store/std_h_esophagus_muscularis_mucosa.rds",
+      "bytes": 93958
+    },
+    {
+      "path": "references/store/std_h_large_intestine.rds",
+      "bytes": 902524
+    },
+    {
+      "path": "references/store/std_h_olfactory_cortex.rds",
+      "bytes": 33517
+    },
+    {
+      "path": "references/store/std_h_respiratory_airway.rds",
+      "bytes": 9973
+    },
+    {
+      "path": "references/store/std_h_spleen.rds",
+      "bytes": 209144
+    },
+    {
+      "path": "references/store/std_h_stomach.rds",
+      "bytes": 793348
+    },
+    {
+      "path": "references/store/std_h_tricuspid_valve.rds",
+      "bytes": 82979
+    },
+    {
+      "path": "references/store/std_m_bone_marrow.rds",
+      "bytes": 610267
+    },
+    {
+      "path": "references/store/std_m_pons.rds",
+      "bytes": 262194
+    },
+    {
+      "path": "references/store/s_h_breast.rds",
+      "bytes": 4873
+    },
+    {
+      "path": "references/store/std_h_adipose_tissue.rds",
+      "bytes": 238454
+    },
+    {
+      "path": "references/store/std_h_basal_forebrain.rds",
+      "bytes": 51580
+    },
+    {
+      "path": "references/store/std_h_bladder_organ.rds",
+      "bytes": 294408
+    },
+    {
+      "path": "references/store/std_h_heart.rds",
+      "bytes": 272655
+    },
+    {
+      "path": "references/store/std_h_hippocampus.rds",
+      "bytes": 106994
+    },
+    {
+      "path": "references/store/std_h_left_ventricle.rds",
+      "bytes": 238327
+    },
+    {
+      "path": "references/store/std_h_medulla_oblongata.rds",
+      "bytes": 65170
+    },
+    {
+      "path": "references/store/std_h_nose.rds",
+      "bytes": 23102
+    },
+    {
+      "path": "references/store/std_h_pons.rds",
+      "bytes": 50863
+    },
+    {
+      "path": "references/store/std_h_temporal_cortex.rds",
+      "bytes": 163632
+    },
+    {
+      "path": "references/store/std_m_aorta.rds",
+      "bytes": 26974
+    },
+    {
+      "path": "references/store/std_m_cerebellum.rds",
+      "bytes": 233722
+    },
+    {
+      "path": "references/store/std_m_thalamus.rds",
+      "bytes": 157852
+    },
+    {
+      "path": "references/store/a_h_brain.rds",
+      "bytes": 7253563
+    },
+    {
+      "path": "references/store/a_m_brain.rds",
+      "bytes": 25631222
+    },
+    {
+      "path": "references/store/std_h_apical_region_of_right_ventricle.rds",
+      "bytes": 63860
+    },
+    {
+      "path": "references/store/std_h_ascending_aorta.rds",
+      "bytes": 115886
+    },
+    {
+      "path": "references/store/std_h_colon.rds",
+      "bytes": 1288619
+    },
+    {
+      "path": "references/store/std_h_left_atrium_auricular_region.rds",
+      "bytes": 263099
+    },
+    {
+      "path": "references/store/std_h_left_coronary_artery.rds",
+      "bytes": 154650
+    },
+    {
+      "path": "references/store/std_h_occipital_cortex.rds",
+      "bytes": 28949
+    },
+    {
+      "path": "references/store/std_h_pulmonary_artery.rds",
+      "bytes": 116976
+    },
+    {
+      "path": "references/store/std_h_tonsil.rds",
+      "bytes": 117496
+    },
+    {
+      "path": "references/store/std_m_basal_forebrain.rds",
+      "bytes": 193179
+    },
+    {
+      "path": "references/store/std_m_frontal_cortex.rds",
+      "bytes": 332384
+    },
+    {
+      "path": "references/store/std_h_epicardial_fat.rds",
+      "bytes": 193719
+    },
+    {
+      "path": "references/store/std_h_lung.rds",
+      "bytes": 1033098
+    },
+    {
+      "path": "references/store/std_h_midbrain.rds",
+      "bytes": 47926
+    },
+    {
+      "path": "references/store/std_h_pancreas.rds",
+      "bytes": 221584
+    },
+    {
+      "path": "references/store/std_h_right_coronary_artery.rds",
+      "bytes": 335606
+    },
+    {
+      "path": "references/store/std_h_valve.rds",
+      "bytes": 359135
+    },
+    {
+      "path": "references/store/std_m_brain.rds",
+      "bytes": 88617
+    },
+    {
+      "path": "references/store/std_m_hypothalamus.rds",
+      "bytes": 259531
+    },
+    {
+      "path": "references/store/a_h_heart.rds",
+      "bytes": 30793694
+    },
+    {
+      "path": "references/store/std_m_medulla_oblongata.rds",
+      "bytes": 274929
+    },
+    {
+      "path": "references/store/std_m_olfactory_cortex.rds",
+      "bytes": 553685
+    },
+    {
+      "path": "references/store/std_m_pituitary_gland.rds",
+      "bytes": 164734
+    },
+    {
+      "path": "references/store/native_m_amygdala.rds",
+      "bytes": 49270
+    }
+  ]
+}

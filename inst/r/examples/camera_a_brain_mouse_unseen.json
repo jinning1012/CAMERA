@@ -1,0 +1,16 @@
+{
+  "job_id": "camera_a_brain_mouse_unseen",
+  "method": "CAMERA-A",
+  "species": "mouse",
+  "tissue": "brain",
+  "reference_id": "development.brain_camera_a.full16.mouse",
+  "input": {
+    "format": "10x_mtx",
+    "path": "tests/fixtures/camera_a_brain_mouse_unseen"
+  },
+  "parameters": {
+    "anatomical_region": "substantia_nigra",
+    "mapping_mode": "unseen_identity"
+  },
+  "output_dir": "jobs/camera_a_brain_mouse_unseen"
+}

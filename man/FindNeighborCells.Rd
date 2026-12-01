@@ -18,3 +18,15 @@ FindNeighborCells(
 \description{
 FindNeighborCells
 }
+
+\arguments{
+\item{object}{Numeric cell-by-dimension embedding with cell names as row names.}
+\item{k.param}{Number of nearest neighbors.}
+\item{prune.SNN}{Minimum shared-neighbor weight retained by the graph builder.}
+\item{nn.method}{Neighbor method label; the legacy implementation uses Annoy.}
+\item{n.trees}{Number of trees in the Annoy index.}
+\item{annoy.metric}{Annoy distance metric.}
+\item{verbose}{Legacy verbosity argument.}
+\item{...}{Additional named arguments accepted by the legacy interface.}
+}
+\value{A list containing the nearest-neighbor graph and shared-neighbor graph.}

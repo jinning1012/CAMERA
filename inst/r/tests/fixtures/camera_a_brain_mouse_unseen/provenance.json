@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "purpose": "Engineering regression only, not external biological evaluation",
+  "reference_id": "development.brain_camera_a.full16.mouse",
+  "all_common_space_features": true,
+  "zero_library_policy": "Positive fixture has no zero-library cells; separate negative test verifies whole-job rejection",
+  "seed": 1502
+}

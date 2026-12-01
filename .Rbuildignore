@@ -1,0 +1,7 @@
+^\.development$
+^\.git$
+^CAMERA_.*[.]tar[.]gz$
+^SHA256SUMS$
+^VALIDATION_REPORT[.]md$
+^\.gitignore$
+^RELEASE_VALIDATION[.]md$
