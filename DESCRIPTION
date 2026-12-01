@@ -1,12 +1,12 @@
 Package: CAMERA
 Type: Package
-Title: Cell Annotation, Marker Detection and Clustering
+Title: Atlas-scale transferrable models for resolving cell identity across biological contexts
 Version: 3.0.1
 Authors@R: c(
     person("Jin", "Ning", role = c("aut", "cre"), email = "ningjin@stu.xjtu.edu.cn"),
     person("Shiquan", "Sun", role = "ctb")
   )
-Description: Integrates frozen reference annotation with CAMERA, CAMERA-A,
+Description: Integrates frozen reference annotation with CAMERA-D, CAMERA-A,
     CAMERA-T and CAMERA-S, legacy marker detection and graph-based clustering.
     Provides run_camera(), camera_marker() and camera_cluster() while retaining
     camera() as a compatible marker-analysis entry point. Reference resources

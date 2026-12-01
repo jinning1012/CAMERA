@@ -1,6 +1,6 @@
 # CAMERA 3.0.1
 
-CAMERA provides three main functions: `run_camera()` for CAMERA, CAMERA-A,
+CAMERA provides three main functions: `run_camera()` for CAMERA-D, CAMERA-A,
 CAMERA-T and CAMERA-S reference annotation; `camera_marker()` for marker analysis;
 and `camera_cluster()` for clustering. The original `camera()` remains compatible.
 
