@@ -2,12 +2,12 @@
 
 ![CAMERA overview](man/figures/Figure1_overview.png)
 
-CAMERA (Cell Annotation using Metabolic genes and Regulators) is a framework for
-resolving cell identity across diverse biological contexts. It combines metabolic genes and
-transcription factors in a META-TF representation to project query cells into
-reference-defined spaces. Its four modes support cross-dataset (CAMERA-D),
-cross-anatomy (CAMERA-A), cross-tissue (CAMERA-T), and cross-species (CAMERA-S)
-annotation.
+CAMERA (Cell Annotation using MEtabolic genes and RegulAtors) is an atlas-based computational framework for resolving and transferring cell identities across diverse biological contexts. It integrates ontology-harmonized cell atlases, biologically interpretable META-TF representations, and four complementary transferable models:
+
+- **CAMERA-D:** Resolves fine-grained cell identities across independent datasets, with particular gains for rare cell populations.
+- **CAMERA-A:** Transfers cell identities across anatomical regions, including regions lacking matched references.
+- **CAMERA-T:** Maps corresponding cellular identities across tissues while retaining tissue-specific specialization, as demonstrated in endothelial cells.
+- **CAMERA-S:** Enables cross-species cell identity transfer despite limited conservation of identity-associated markers.
 
 ## Core functions
 
@@ -17,24 +17,37 @@ The CAMERA R package provides three main functions:
 - `camera_marker()`: Marker-gene detection and optional annotation using supplied marker lists.
 - `camera_cluster()`: Graph-based iterative clustering of single-cell expression data.
 
-## Install
+## Installation
 
-R >= 4.0 and a C++17 compiler are required. On a new machine first install the
-non-CRAN dependencies (internet access required):
+### Requirements
+
+- R (version 4.0.0 or later)
+- A C++17-compatible build toolchain
+- Internet access for package installation
+
+### Install CAMERA from GitHub
+
+First, install the required dependencies from Bioconductor and GitHub:
 
 ```r
 install.packages(c("remotes", "BiocManager"))
-BiocManager::install("ComplexHeatmap")
-remotes::install_github("immunogenomics/presto")
-# Install the current GitHub version:
-remotes::install_github("jinning1012/CAMERA", dependencies = NA)
-# Or install a downloaded source folder:
-# remotes::install_local("/path/to/CAMERA", dependencies = NA)
+
+BiocManager::install("ComplexHeatmap", update = FALSE, ask = FALSE)
+remotes::install_github("immunogenomics/presto", upgrade = "never")
 ```
 
-The package name CAMERA also exists in Bioconductor. Install this source explicitly
-and use a separate R library if the unrelated package is already needed.
-Linux is the validated platform; new Windows/macOS installations remain untested.
+Then, install and load CAMERA:
+
+```r
+remotes::install_github("jinning1012/CAMERA", dependencies = NA,
+                        upgrade = "never")
+
+library(CAMERA)
+```
+
+CAMERA has been tested on Linux. Compatibility with Windows and macOS will be validated soon.
+
+**Note:** This package is distinct from the CAMERA package for mass spectrometry data analysis available through Bioconductor. Please install CAMERA from the GitHub repository specified above. If both packages are required, use separate R library environments.
 
 ## Use
 
@@ -54,30 +67,15 @@ Provide your own raw gene-symbol counts and cluster labels. Output folders must
 be new and outside the installed package; their parent must exist.
 See `system.file("USAGE.md", package="CAMERA")` for all four modes.
 
+
 ## Reference resources and updates
 
-The package includes 109 computational reference/mapping files (about 99 MB).
-All previously available methods, species, tissues and fitted/unseen brain or
-heart CAMERA-A modes are retained. Updating models requires compatible schemas,
-gene order, label order, dimensions and matched projections/mappings.
+CAMERA reference resources and transferable models will be continuously updated to expand the coverage of cell types, tissues, anatomical regions, and species.
 
-No fixed file or component hash is required to run a model. Stable reference-ID
-filenames are listed in `r/registry/REFERENCE_INVENTORY.json`; see
-`REFERENCE_UPDATES.md`. Observed hashes in job outputs provide provenance only.
-Input/configuration changes during one read can still be rejected to avoid an
-inconsistent job. Structural and numerical model checks remain active.
+The latest reference inventory is available in [`REFERENCE_INVENTORY.json`](r/registry/REFERENCE_INVENTORY.json). For information on resource updates, newly available references, and update instructions, please refer to [`REFERENCE_UPDATES.md`](REFERENCE_UPDATES.md).
 
-The package's resource limits remain 5,000 cells, 2 million nonzero entries and
-64 MiB input/expanded text; the separately deployed website is not modified by
-this package release. No environment or reference is downloaded during inference.
+Additional resources, documentation, and tutorials are available through the [CAMERA web portal](https://sqsun.github.io/software.html).
 
-## GitHub distribution
-
-Commit source files, not `.development/`, build archives or compiled objects;
-`.gitignore` excludes these. Attach built archives to Releases if needed.
-Code is covered by the declared license. Upstream reference redistribution
-status remains as described in `inst/r/REDISTRIBUTION_NOTICE.md`; this technical
-cleanup does not provide new public redistribution permissions.
 
 ## Our group
 
