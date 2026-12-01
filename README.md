@@ -4,6 +4,8 @@ CAMERA provides three main functions: `run_camera()` for CAMERA-D, CAMERA-A,
 CAMERA-T and CAMERA-S reference annotation; `camera_marker()` for marker analysis;
 and `camera_cluster()` for clustering. The original `camera()` remains compatible.
 
+![CAMERA overview](man/figures/Figure1_overview.png)
+
 ## Install
 
 R >= 4.0 and a C++17 compiler are required. On a new machine first install the
@@ -67,3 +69,7 @@ Commit source files, not `.development/`, build archives or compiled objects;
 Code is covered by the declared license. Upstream reference redistribution
 status remains as described in `inst/r/REDISTRIBUTION_NOTICE.md`; this technical
 cleanup does not provide new public redistribution permissions.
+
+## Our group
+
+Visit [our group website](https://sqsun.github.io/) to learn more about our research.
